@@ -1,73 +1,49 @@
 ---
-import Badge from "@/components/Badge.astro";
-import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import GitHubIcon from "@/components/icons/GitHub.astro";
-import MailIcon from "@/components/icons/Mail.astro";
-import SocialPill from "@/components/SocialPill.astro";
-import { useTranslations } from "@/i18n/utils";
-import {
-  ALT_IMAGE_PROFILE,
-  EMAIL,
-  GITHIUB,
-  LINKEDIN,
-  CV,
-} from "@/utils/constants";
-import Cv from "./icons/Cv.astro";
+import { Image } from 'astro:assets';
+import heroPhoto from '@/assets/photos/jp-hero.jpg';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
 
-const { lang } = Astro.params;
-
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
-    <img
-      class="rounded-full shadow-lg size-16"
-      src="/me.jpg"
-      alt={ALT_IMAGE_PROFILE}
-    />
-    <a
-      href={LINKEDIN.ref}
-      target="_blank"
-      rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
-    >
-      <Badge>{t("hero.subtitle")}</Badge>
-    </a>
+<section class="relative isolate overflow-hidden" aria-labelledby="hero-title" data-hero>
+  <canvas class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0" data-silk aria-hidden="true"></canvas>
+  <div class="wrap margin-col grid min-h-[calc(100svh-4rem)] items-center gap-12 py-14 md:grid-cols-[1.55fr_0.85fr] md:py-20">
+    <div>
+      <p class="text-lg text-ink-muted md:text-xl" data-hero-in>{t('hero.hello')}</p>
+      <h1 id="hero-title" class="mt-5 text-[clamp(2.55rem,5.3vw,4.35rem)] leading-[0.98] font-bold tracking-[-0.025em] text-ink">
+        <span class="block" data-split>{t('hero.l1')}</span>
+        <span class="serif-line block pt-2 font-semibold tracking-[-0.01em] text-accent" data-split>{t('hero.l2')}</span>
+      </h1>
+      <p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink-muted md:text-xl" data-hero-in>{t('hero.body')}</p>
+      <div class="mt-10 flex flex-wrap gap-3" data-hero-in>
+        <a href="#construyo" class="btn btn-solid">{t('hero.ctaWork')}</a>
+        <a href="#trabajemos" class="btn btn-ghost">{t('hero.ctaTalk')}</a>
+      </div>
+    </div>
+    <figure class="relative mx-auto w-full max-w-[24rem] md:max-w-none" data-hero-photo>
+      <div class="overflow-hidden rounded-[2.25rem] bg-paper-shade shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--wine)_60%,transparent)]">
+        <Image
+          src={heroPhoto}
+          alt={t('hero.photoAlt')}
+          widths={[420, 640, 900]}
+          sizes="(min-width: 768px) 40vw, 90vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/5] h-full w-full object-cover object-[50%_30%]"
+        />
+      </div>
+    </figure>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    {t("hero.title")}
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-    set:html={t("hero.description.1")}
-  />
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-    set:html={t("hero.description.2")}
-  />
-  <nav class="flex flex-wrap gap-4 mt-8">
-    <SocialPill href={EMAIL.ref}>
-      <MailIcon class="size-4" />
-      Email
-    </SocialPill>
-    <SocialPill href={LINKEDIN.ref}>
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
-    <SocialPill href={GITHIUB.ref}>
-      <GitHubIcon class="size-4" />
-      Github
-    </SocialPill>
-    <SocialPill href={CV.SPANISH}>
-      <Cv class="size-4" />
-      {t("cv.spanish")}
-    </SocialPill>
-    <SocialPill href={CV.ENGLISH}>
-      <Cv class="size-4"/>
-      {t("cv.english")}
-    </SocialPill>
-  </nav>
-</div>
+  <div class="wrap margin-col pb-10">
+    <div class="relative">
+      <span class="knot !top-1/2 -translate-y-1/2" data-knot="start" aria-hidden="true"></span>
+      <p class="text-sm text-ink-muted">{t('hero.scroll')}</p>
+    </div>
+  </div>
+</section>

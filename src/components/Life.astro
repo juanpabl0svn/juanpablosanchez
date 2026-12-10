@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import Album from './Album';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+import togaArbol from '@/assets/photos/toga-arbol.jpg';
+import ceremonia from '@/assets/photos/ceremonia-escenario.jpg';
+import companero from '@/assets/photos/toga-companero-fuente.jpg';
+import amigoTraje from '@/assets/photos/amigo-fuente-traje.jpg';
+import auditorio from '@/assets/photos/toga-auditorio.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Order and captions of the album. Horse riding and gym videos/photos go here when they arrive.
+const raw = [
+  { img: togaArbol, es: 'El día del grado, bajo los árboles de la U.', en: 'Graduation day, under the trees on campus.' },
+  { img: companero, es: 'Con un compañero de carrera, en la fuente.', en: 'With a classmate, by the fountain.' },
+  { img: ceremonia, es: 'La ceremonia, 4 de septiembre de 2026.', en: 'The ceremony, September 4, 2026.' },
+  { img: amigoTraje, es: 'Con un amigo, celebrando.', en: 'With a friend, celebrating.' },
+  { img: auditorio, es: 'Con el diploma en la mano.', en: 'Diploma in hand.' },
+];
+
+const photos = await Promise.all(
+  raw.map(async (p) => {
+    const out = await getImage({ src: p.img, width: 720, format: 'webp' });
+    return { src: out.src, width: out.attributes.width as number, height: out.attributes.height as number, caption: p[lang] };
+  }),
+);
+---
+
+<section id="fuera-del-codigo" class="scroll-mt-20 py-24 md:py-36" aria-labelledby="fuera-del-codigo-title">
+  <div class="wrap margin-col relative">
+    <SectionHead id="fuera-del-codigo" title={t('life.title')} lead={t('life.lead')} />
+    <Album client:visible photos={photos} labels={{ hint: t('life.hint'), prev: t('life.prev'), next: t('life.next') }} />
+  </div>
+</section>

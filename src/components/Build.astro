@@ -1,0 +1,87 @@
+---
+import SectionHead from './SectionHead.astro';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+import { jobs, projects, stack } from '@/data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="construyo" class="scroll-mt-20 py-24 md:py-36" aria-labelledby="construyo-title">
+  <div class="wrap margin-col relative">
+    <SectionHead id="construyo" title={t('build.title')} lead={t('build.lead')} />
+
+    <h3 class="mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.jobs')}</h3>
+    <ol class="divide-y divide-line border-y border-line">
+      {
+        jobs.map((job) => (
+          <li class="grid gap-4 py-9 md:grid-cols-[11rem_1fr] md:gap-10" data-reveal>
+            <p class="text-sm text-ink-muted tabular-nums md:pt-1.5">
+              {job.dates[lang]}
+              {job.current && (
+                <span class="ml-2 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-paper">{t('build.now')}</span>
+              )}
+            </p>
+            <div>
+              <p class="text-xl font-semibold text-ink md:text-2xl">
+                {job.role[lang]} <span class="font-normal text-ink-muted">· {job.company}</span>
+              </p>
+              <p class="mt-3 max-w-[44rem] text-[1.05rem] leading-relaxed text-ink-muted">{job.summary[lang]}</p>
+              {job.results.length > 0 && (
+                <dl class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {job.results.map((r) => (
+                    <div>
+                      <dt class="serif-line text-[2rem] leading-none text-accent tabular-nums">{r.value}</dt>
+                      <dd class="mt-2 text-sm leading-snug text-ink-muted">{r.label[lang]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="mt-24 mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.projects')}</h3>
+    <ul class="grid gap-5 md:grid-cols-6">
+      {
+        projects.map((p, i) => (
+          <li
+            class:list={[
+              'flex flex-col rounded-[1.5rem] border border-line bg-paper/60 p-7 transition-colors duration-300 hover:border-accent/60',
+              i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 'md:col-span-3' : 'md:col-span-3',
+            ]}
+            data-reveal
+          >
+            <h4 class:list={['font-semibold text-ink', i === 0 ? 'serif-line text-[clamp(1.8rem,3.6vw,2.8rem)] leading-tight' : 'text-xl']}>
+              {p.title[lang]}
+            </h4>
+            <p class:list={['mt-3 leading-relaxed text-ink-muted', i === 0 ? 'max-w-[46rem] text-lg' : '']}>{p.body[lang]}</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label={lang === "es" ? "Tecnologías" : "Technologies"}>
+              {p.tags.map((tag) => (
+                <li class="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{tag}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="mt-24 mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.stack')}</h3>
+    <dl class="grid gap-x-12 gap-y-7 md:grid-cols-2" data-reveal>
+      {
+        stack.map((s) => (
+          <div class="border-t border-line pt-4">
+            <dt class="font-semibold text-ink">{s.group[lang]}</dt>
+            <dd class="mt-1.5 leading-relaxed text-ink-muted">{s.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

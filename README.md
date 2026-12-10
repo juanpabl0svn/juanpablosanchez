@@ -1,27 +1,15 @@
-# 👨🏻‍💻 Porfolio para programadores y desarrolladores
+# juanpablosanchez.com
 
-<div align="center">
-<a href="https://porfolio.dev/">
-<img src="./public/porfolio.webp">
-</a>
-<p></p>
-</div>
+Mi página personal: **Construyo, enseño y sigo aprendiendo.**
 
-<div align="center">
+Hecha con [Astro](https://astro.build), React, Tailwind CSS, [GSAP](https://gsap.com) (ScrollTrigger, SplitText y DrawSVG), [Motion](https://motion.dev) y [Three.js](https://threejs.org).
 
-![Astro Badge](https://img.shields.io/badge/Astro-FF3E00?logo=astro&logoColor=fff&style=flat)
-![Tailwind CSS Badge](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=fff&style=flat)
-![GitHub stars](https://img.shields.io/github/stars/midudev/porfolio.dev)
-![GitHub PRs](https://img.shields.io/github/issues-pr/midudev/porfolio.dev)
-![GitHub forks](https://img.shields.io/github/forks/midudev/porfolio.dev)
-![GitHub issues](https://img.shields.io/github/issues/midudev/porfolio.dev)
+```bash
+npm install
+npm run dev     # http://localhost:4321/es/
+npm run build   # sitio estático en dist/
+```
 
-</div>
+El contenido vive en `src/data/content.ts` y sigue a mi hoja de vida. Más detalles para trabajar en el proyecto en `CLAUDE.md`.
 
-## 🫂 Contribuidores
-
-<a href="https://github.com/midudev/porfolio.dev/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=midudev/porfolio.dev" />
-</a>
-
-<p></p>
+© 2026 Juan Pablo Sánchez Villegas

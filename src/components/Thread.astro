@@ -1,0 +1,8 @@
+---
+// The red thread: one SVG path, built at runtime through every [data-knot] on the page
+// and drawn as the reader scrolls (see src/scripts/story.ts). Purely decorative.
+---
+
+<svg class="pointer-events-none absolute inset-0 -z-0 h-full w-full overflow-visible" data-thread aria-hidden="true">
+  <path data-thread-path fill="none" stroke="var(--silk)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

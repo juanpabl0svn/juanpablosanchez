@@ -1,0 +1,66 @@
+---
+import SectionHead from './SectionHead.astro';
+import ContactForm from './ContactForm';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+import { services, links } from '@/data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const formLabels = {
+  name: t('form.name'),
+  email: t('form.email'),
+  message: t('form.message'),
+  send: t('form.send'),
+  note: t('form.note'),
+  sent: t('form.sent'),
+  errName: t('form.errName'),
+  errEmail: t('form.errEmail'),
+  errMessage: t('form.errMessage'),
+  subject: t('form.subject'),
+};
+---
+
+<section id="trabajemos" class="scroll-mt-20 pt-24 pb-28 md:pt-36 md:pb-40" aria-labelledby="trabajemos-title">
+  <div class="wrap margin-col relative">
+    <SectionHead id="trabajemos" title={t('work.title')} lead={t('work.lead')} />
+
+    <div class="grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div>
+        <h3 class="mb-6 text-sm font-semibold tracking-wide text-ink-muted">{t('work.services')}</h3>
+        <ul class="divide-y divide-line border-y border-line">
+          {
+            services.map((s) => (
+              <li class="py-6" data-reveal>
+                <p class="text-lg font-semibold text-ink">{s.title[lang]}</p>
+                <p class="mt-1.5 leading-relaxed text-ink-muted">{s.body[lang]}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-[2rem] border border-line bg-paper/70 p-7 md:p-10" data-reveal>
+        <h3 class="serif-line text-3xl text-ink">{t('work.contact')}</h3>
+        <ul class="mt-5 space-y-2 text-ink-muted">
+          <li>
+            {t('contact.email')}: <a class="link-ink text-ink" href={`mailto:${links.email}`}>{links.email}</a>
+          </li>
+          <li>
+            <a class="link-ink text-ink" href={links.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+            <span aria-hidden="true"> · </span>
+            <a class="link-ink text-ink" href={links.github} target="_blank" rel="me noopener">GitHub</a>
+            <span aria-hidden="true"> · </span>
+            <a class="link-ink text-ink" href={links.cv[lang]} download>{t('contact.cv')}</a>
+          </li>
+        </ul>
+        <div class="mt-8">
+          <ContactForm client:visible email={links.email} labels={formLabels} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
+import degreePhoto from '@/assets/photos/grado-diploma.jpg';
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+import { certs, learningNow } from '@/data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const degree =
+  lang === 'es'
+    ? { title: 'Ingeniero de Sistemas', place: 'Universidad de Medellín', date: 'Me gradué el 4 de septiembre de 2026.' }
+    : { title: 'Systems Engineer', place: 'Universidad de Medellín', date: 'I graduated on September 4, 2026.' };
+---
+
+<section id="aprendo" class="scroll-mt-20 py-24 md:py-36" aria-labelledby="aprendo-title">
+  <div class="wrap margin-col relative">
+    <SectionHead id="aprendo" title={t('learn.title')} lead={t('learn.lead')} />
+    <div class="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+      <figure class="overflow-hidden rounded-[2rem] bg-paper-shade" data-reveal>
+        <Image
+          src={degreePhoto}
+          alt={t('learn.degreeAlt')}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 768px) 40vw, 90vw"
+          class="aspect-[4/5] h-full w-full object-cover"
+        />
+      </figure>
+      <div>
+        <div data-reveal>
+          <p class="serif-line text-[clamp(2rem,4vw,3rem)] leading-tight text-accent">{degree.title}</p>
+          <p class="mt-2 text-lg text-ink">{degree.place}</p>
+          <p class="mt-1 text-ink-muted">{degree.date}</p>
+        </div>
+
+        <h3 class="mt-14 mb-5 text-sm font-semibold tracking-wide text-ink-muted">{t('learn.certs')}</h3>
+        <ul class="divide-y divide-line border-y border-line" data-reveal>
+          {
+            certs.map((c) => (
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span class="font-medium text-ink">{c.name}</span>
+                <span class="text-sm text-ink-muted sm:text-right">{c.issuer}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="mt-14 mb-5 text-sm font-semibold tracking-wide text-ink-muted">{t('learn.now')}</h3>
+        <ul class="space-y-4" data-reveal>
+          {learningNow.map((item) => <li class="leading-relaxed text-ink-muted">{item[lang]}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
