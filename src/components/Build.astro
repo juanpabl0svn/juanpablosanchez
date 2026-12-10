@@ -4,7 +4,7 @@ import TechLogo from './TechLogo.astro';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import { Image } from 'astro:assets';
-import ThemeSwitch from './ThemeSwitch.astro';
+import UiverseSwitch from './UiverseSwitch.astro';
 import { jobs, projects, stack, aiWork, openSource, links, clientSites, uiverseSwitch } from '@/data/content';
 import deepEmpire from '@/assets/projects/deep-empire-bros.png';
 import exotikZoo from '@/assets/projects/exotik-zoo.png';
@@ -160,7 +160,7 @@ const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 
     <ul class="mt-8 grid gap-5 md:grid-cols-2">
       <li class="repo-card flex flex-col gap-6 overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 p-6 transition-[border-color,box-shadow] duration-300 hover:border-accent/60 md:col-span-2 md:flex-row md:items-center md:gap-10 md:p-8" data-reveal data-spot>
         <div class="grid h-36 shrink-0 place-items-center rounded-[1.1rem] bg-[#e8e8e8] md:h-40 md:w-64">
-          <ThemeSwitch demo labelPapel={t('build.demoNight')} labelVino={t('build.demoDay')} />
+          <UiverseSwitch labelDay={t('build.demoDay')} labelNight={t('build.demoNight')} />
         </div>
         <div class="flex-1">
           <p class="font-mono text-xs text-ink-muted">uiverse.io/juanpabl0svn</p>

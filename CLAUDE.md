@@ -11,8 +11,9 @@ Página personal de Juan Pablo Sánchez Villegas (ingeniero de sistemas, Medell�
 - `src/i18n/ui.ts`: textos de la interfaz en español e inglés.
 - `src/scripts/story.ts`: intro del inicio, el hilo rojo y los nudos. La punta del hilo sigue una línea fija de la pantalla (`TIP`, 62% del alto), así llega a cada nudo justo cuando aparece su capítulo.
 - `src/scripts/silk.ts`: la seda roja en Three.js (shader); se carga diferida y se pausa fuera de pantalla.
-- `src/components/Life.astro`: "Fuera del código": polaroids con visor (lightbox) y el video del gym (`public/media/gym.mp4`, sin audio, se reproduce solo cuando está en pantalla). Los pies de foto dicen solo lo que se ve; parentescos, solo los que Juan Pablo nombró.
-- `src/components/ThemeSwitch.astro`: el interruptor de tema es el componente de Juan Pablo en Uiverse (MIT). El cambio de tema usa una View Transition: el tema nuevo crece en círculo desde el interruptor.
+- `src/components/Life.astro`: "Fuera del código": polaroids con visor (lightbox) y los videos del gym y de los grados (`public/media/`, se reproducen solo cuando están en pantalla; el de grados tiene botón de sonido). Los pies de foto van en la voz de Juan Pablo, naturales y cortos ("Tirando facha con los amigos"), nada descriptivo ni de robot; parentescos, solo los que él nombró.
+- `src/components/ThemeToggle.astro`: botón de tema (luna/sol). El cambio usa una View Transition: el tema nuevo crece en círculo desde el botón.
+- `src/components/UiverseSwitch.astro`: el switch de Juan Pablo en Uiverse (MIT), en vivo solo en su tarjeta de open source. No usarlo como botón de tema: rompe el estilo de la página.
 - Scroll suave con Lenis (en `story.ts`), movido por el ticker de GSAP. En táctil queda el scroll nativo y con `prefers-reduced-motion` se apaga.
 - `PENDIENTES.md`: lo que falta (enlaces, capturas, videos) y dónde va cada cosa.
 - `src/components/TechLogo.astro`: logos de tecnologías desde `simple-icons` (CC0), dibujados en el build. Las que no tienen logo (AWS, Azure DevOps, CrewAI) salen como marca de texto.

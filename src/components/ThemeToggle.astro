@@ -1,0 +1,83 @@
+---
+// Theme toggle: moon for Papel, sun for Vino. The page changes theme with a View Transition:
+// the new theme grows as a circle from this button. Without the API, or with reduced motion, it switches at once.
+interface Props {
+  labelPapel: string;
+  labelVino: string;
+}
+const { labelPapel, labelVino } = Astro.props;
+---
+
+<button
+  type="button"
+  class="grid size-11 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors hover:text-accent"
+  data-theme-toggle
+  data-label-papel={labelPapel}
+  data-label-vino={labelVino}
+  aria-label={labelVino}
+>
+  <svg class="size-5 [[data-theme=vino]_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+  </svg>
+  <svg class="hidden size-5 [[data-theme=vino]_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+</button>
+
+<style>
+  /* No cross-fade: the new theme is revealed by a growing circle (see the script). */
+  :global(::view-transition-old(root)),
+  :global(::view-transition-new(root)) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+</style>
+
+<script>
+  type VT = { ready: Promise<void> };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => VT };
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const syncLabel = () => {
+    if (!toggle) return;
+    const isVino = root.dataset.theme === 'vino';
+    toggle.setAttribute('aria-label', (isVino ? toggle.dataset.labelPapel : toggle.dataset.labelVino) ?? '');
+  };
+
+  const setTheme = (next: 'papel' | 'vino') => {
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('jp-theme', next);
+    } catch (_) {
+      /* storage unavailable: the choice lasts for this visit */
+    }
+    syncLabel();
+    window.dispatchEvent(new CustomEvent('jp:theme', { detail: next }));
+  };
+
+  toggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'vino' ? 'papel' : 'vino';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reduce) {
+      setTheme(next);
+      return;
+    }
+    const r = toggle.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = doc.startViewTransition(() => setTheme(next));
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      })
+      .catch(() => {});
+  });
+
+  syncLabel();
+</script>

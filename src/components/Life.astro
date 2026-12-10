@@ -14,6 +14,7 @@ import ceremonia from '@/assets/photos/ceremonia-escenario.jpg';
 import carro from '@/assets/photos/evento-carro.jpg';
 import togaArbol from '@/assets/photos/toga-arbol.jpg';
 import amigoTraje from '@/assets/photos/amigo-fuente-traje.jpg';
+import caballo from '@/assets/photos/caballo.jpg';
 
 interface Props {
   lang: Lang;
@@ -21,19 +22,19 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Captions only say what the photo shows; relationships are named only where Juan Pablo named them.
+// Captions in Juan Pablo's own voice. Relationships are named only where he named them.
 // Private details (ID number, signatures, QR code, a car plate) are blurred in the source files.
 const raw = [
-  { img: perros, es: 'En una salida de perros.', en: 'Out on a dog walk.' },
-  { img: mirador, es: 'De paseo con amigos.', en: 'A day out with friends.' },
-  { img: asado, es: 'De pequeño, alrededor de un asado. Me siguen encantando.', en: 'As a kid, around a barbecue. I still love them.' },
-  { img: restaurante, es: 'Con amigos, en la mesa.', en: 'With friends, around the table.' },
-  { img: gafas, es: 'De pequeño, ya con gafas oscuras.', en: 'As a kid, already in sunglasses.' },
+  { img: perros, es: 'Salida de perros.', en: 'Dog walk day.' },
+  { img: mirador, es: 'Los agropecuarios.', en: 'The farm crew.' },
+  { img: asado, es: 'Desde chiquito pegado al asado.', en: 'Hooked on barbecues since I was a kid.' },
+  { img: restaurante, es: 'Tirando facha con los amigos.', en: 'Showing off with the guys.' },
+  { img: gafas, es: 'Facha desde chiquito.', en: 'Style since day one.' },
   { img: vaquitas, es: 'Con mi novia.', en: 'With my girlfriend.' },
-  { img: ceremonia, es: 'La ceremonia de grado, 4 de septiembre de 2026.', en: 'The graduation ceremony, September 4, 2026.' },
-  { img: carro, es: 'Listos para un evento.', en: 'Ready for an event.' },
-  { img: togaArbol, es: 'Bajo los árboles de la U, el día del grado.', en: 'Under the trees on campus, graduation day.' },
-  { img: amigoTraje, es: 'Con un amigo, celebrando.', en: 'With a friend, celebrating.' },
+  { img: ceremonia, es: 'La ceremonia de grados.', en: 'The graduation ceremony.' },
+  { img: carro, es: 'Listos pa’ la fiesta.', en: 'Ready for the party.' },
+  { img: togaArbol, es: 'Ingeniero, por fin.', en: 'An engineer, finally.' },
+  { img: amigoTraje, es: 'Los ganadores.', en: 'The winners.' },
 ];
 
 const toPhoto = async (src: ImageMetadata, caption: string) => {
@@ -48,9 +49,10 @@ const toPhoto = async (src: ImageMetadata, caption: string) => {
   };
 };
 
-const featured = await toPhoto(familia, lang === 'es' ? 'El día del grado, con mi familia.' : 'Graduation day, with my family.');
+const featured = await toPhoto(familia, lang === 'es' ? 'Gozando los grados con la familia.' : 'Celebrating graduation with the family.');
+const riding = await toPhoto(caballo, lang === 'es' ? 'De cabalgata.' : 'Out riding.');
 const photos = await Promise.all(raw.map((p) => toPhoto(p.img, p[lang])));
-const all = [featured, ...photos];
+const all = [featured, riding, ...photos];
 const loves = t('life.loves').split(' · ');
 ---
 
@@ -87,14 +89,41 @@ const loves = t('life.loves').split(' · ');
           playsinline
           preload="none"
           aria-label={t('life.gymAlt')}
-          data-gym
+          data-clip
         ></video>
         <figcaption class="polaroid-caption">
-          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-gym-dot aria-hidden="true"></span>{t('life.gym')}
+          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.gym')}
         </figcaption>
-        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-gym-toggle hidden>
+        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>
           {t('life.play')}
         </button>
+      </figure>
+    </div>
+
+    <div class="mt-8 grid items-start gap-6 md:grid-cols-[0.75fr_1.55fr] md:gap-8">
+      <button type="button" class="polaroid order-2 text-left md:order-1" style="--r:-1.6deg" data-photo="1">
+        <img src={riding.thumb} width={riding.width} height={riding.height} alt={riding.caption} loading="lazy" decoding="async" class="aspect-[9/14] object-cover" />
+        <span class="polaroid-caption">{riding.caption}</span>
+      </button>
+      <figure class="polaroid order-1 md:order-2" style="--r:1deg">
+        <video
+          class="aspect-video w-full rounded-[0.7rem] bg-paper-shade object-cover"
+          src="/media/grados.mp4"
+          poster="/media/grados-poster.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label={t('life.gradsAlt')}
+          data-clip
+        ></video>
+        <figcaption class="polaroid-caption">
+          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.grads')}
+        </figcaption>
+        <div class="absolute top-5 right-5 flex gap-2">
+          <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>{t('life.play')}</button>
+          <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-sound data-on={t('life.soundOff')} data-off={t('life.soundOn')}>{t('life.soundOn')}</button>
+        </div>
       </figure>
     </div>
 
@@ -102,7 +131,7 @@ const loves = t('life.loves').split(' · ');
       {
         photos.map((p, i) => (
           <li class="mb-5 break-inside-avoid">
-            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 1}>
+            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 2}>
               <img src={p.thumb} width={p.width} height={p.height} alt={p.caption} loading="lazy" decoding="async" />
               <span class="polaroid-caption">{p.caption}</span>
             </button>
@@ -159,32 +188,38 @@ const loves = t('life.loves').split(' · ');
     if (e.key === 'ArrowRight') show(current + 1);
   });
 
-  // The gym clip plays only while it is on screen, and never by itself for people who prefer less motion.
-  const video = document.querySelector<HTMLVideoElement>('[data-gym]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-gym-toggle]');
-  const dot = document.querySelector<HTMLElement>('[data-gym-dot]');
+  // The clips play only while they are on screen, and never by themselves for people who prefer less motion.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (video) {
+  document.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => {
+    const fig = video.closest('figure');
+    const dot = fig?.querySelector<HTMLElement>('[data-clip-dot]');
+    const play = fig?.querySelector<HTMLButtonElement>('[data-clip-play]');
+    const sound = fig?.querySelector<HTMLButtonElement>('[data-clip-sound]');
     const setDot = () => dot?.classList.toggle('opacity-30', video.paused);
     video.addEventListener('play', setDot);
     video.addEventListener('pause', setDot);
-    if (reduce && toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener('click', () => {
+    setDot();
+    sound?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      sound.textContent = (video.muted ? sound.dataset.off : sound.dataset.on) ?? '';
+      if (!video.muted && video.paused) void video.play();
+    });
+    if (reduce && play) {
+      play.hidden = false;
+      play.addEventListener('click', () => {
         if (video.paused) void video.play();
         else video.pause();
       });
-    } else {
-      new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
-        },
-        { threshold: 0.35 },
-      ).observe(video);
+      return;
     }
-    setDot();
-  }
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(video);
+  });
 </script>
 
 <style>

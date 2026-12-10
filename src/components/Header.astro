@@ -1,6 +1,6 @@
 ---
 import { useTranslations, otherLang } from '@/i18n/utils';
-import ThemeSwitch from './ThemeSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import type { Lang } from '@/i18n/ui';
 
 interface Props {
@@ -47,7 +47,7 @@ const nav = [
         {otherLang(lang).toUpperCase()}
         <span class="sr-only">{t('lang.switch')}</span>
       </a>
-      <ThemeSwitch labelPapel={t('theme.toPapel')} labelVino={t('theme.toVino')} />
+      <ThemeToggle labelPapel={t('theme.toPapel')} labelVino={t('theme.toVino')} />
     </div>
   </div>
 </header>
