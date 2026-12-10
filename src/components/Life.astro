@@ -29,7 +29,7 @@ const raw = [
   { img: asado, es: 'De pequeño, alrededor de un asado. Me siguen encantando.', en: 'As a kid, around a barbecue. I still love them.' },
   { img: restaurante, es: 'Con amigos, en la mesa.', en: 'With friends, around the table.' },
   { img: gafas, es: 'De pequeño, ya con gafas oscuras.', en: 'As a kid, already in sunglasses.' },
-  { img: vaquitas, es: 'Planes con mi gente.', en: 'Plans with my people.' },
+  { img: vaquitas, es: 'Con mi novia.', en: 'With my girlfriend.' },
   { img: ceremonia, es: 'La ceremonia de grado, 4 de septiembre de 2026.', en: 'The graduation ceremony, September 4, 2026.' },
   { img: carro, es: 'Listos para un evento.', en: 'Ready for an event.' },
   { img: togaArbol, es: 'Bajo los árboles de la U, el día del grado.', en: 'Under the trees on campus, graduation day.' },
@@ -139,7 +139,10 @@ const loves = t('life.loves').split(' · ');
     img.src = list[current].src;
     img.alt = list[current].caption;
     cap.textContent = list[current].caption;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      window.dispatchEvent(new CustomEvent('jp:modal', { detail: true }));
+    }
   };
   document.querySelectorAll<HTMLElement>('[data-photo]').forEach((el) =>
     el.addEventListener('click', () => show(Number(el.dataset.photo))),
@@ -150,6 +153,7 @@ const loves = t('life.loves').split(' · ');
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
+  dialog?.addEventListener('close', () => window.dispatchEvent(new CustomEvent('jp:modal', { detail: false })));
   dialog?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') show(current - 1);
     if (e.key === 'ArrowRight') show(current + 1);

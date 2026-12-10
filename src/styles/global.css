@@ -147,6 +147,28 @@
     }
   }
 
+  /* Cards with a soft light under the pointer (see story.ts). */
+  [data-spot] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-spot]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    background: radial-gradient(22rem circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in oklab, var(--coral) 22%, transparent), transparent 70%);
+  }
+
+  [data-spot]:hover::after {
+    opacity: 1;
+  }
+
   .serif-line {
     font-family: var(--font-serif);
     font-style: italic;

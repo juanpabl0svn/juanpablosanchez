@@ -3,7 +3,11 @@ import SectionHead from './SectionHead.astro';
 import TechLogo from './TechLogo.astro';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
-import { jobs, projects, stack, aiWork, openSource, links } from '@/data/content';
+import { Image } from 'astro:assets';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { jobs, projects, stack, aiWork, openSource, links, clientSites, uiverseSwitch } from '@/data/content';
+import deepEmpire from '@/assets/projects/deep-empire-bros.png';
+import exotikZoo from '@/assets/projects/exotik-zoo.png';
 
 interface Props {
   lang: Lang;
@@ -11,6 +15,11 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const tag = (x: string | Record<Lang, string>) => (typeof x === 'string' ? x : x[lang]);
+const shots = { 'deep-empire-bros': deepEmpire, 'exotik-zoo': exotikZoo };
+const uiverseStats =
+  lang === 'es'
+    ? `${uiverseSwitch.views} vistas · ${uiverseSwitch.saves} guardados · licencia MIT`
+    : `${uiverseSwitch.views} views · ${uiverseSwitch.saves} saves · MIT license`;
 const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 'md:col-span-3' : 'md:col-span-2');
 ---
 
@@ -80,6 +89,7 @@ const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 
               projectSpan(i),
             ]}
             data-reveal
+            data-spot
           >
             <h4 class:list={['font-semibold text-ink', i === 0 ? 'serif-line text-[clamp(1.8rem,3.6vw,2.8rem)] leading-tight' : 'text-xl']}>
               {p.title[lang]}
@@ -90,6 +100,47 @@ const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 
                 <li class="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{tag(x)}</li>
               ))}
             </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Websites for clients -->
+    <h3 class="mt-24 mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.clients')}</h3>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {
+        clientSites.map((c) => (
+          <li class="repo-card group flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60" data-reveal data-spot>
+            <div class="overflow-hidden border-b border-line bg-paper-shade">
+              <Image
+                src={shots[c.image]}
+                alt={c.name}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 768px) 34vw, 90vw"
+                class="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="flex flex-1 flex-col px-6 pt-5 pb-6">
+              <h4 class="serif-line text-[1.7rem] leading-tight text-ink">{c.name}</h4>
+              <p class="mt-2 leading-relaxed text-ink-muted">{c.body[lang]}</p>
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                <ul class="flex items-center gap-3 text-ink" aria-label={t('build.techLabel')}>
+                  {c.tech.map((x) => (
+                    <li title={x.name}>
+                      <TechLogo tech={x} size={22} />
+                      <span class="sr-only">{x.name}</span>
+                    </li>
+                  ))}
+                </ul>
+                {c.url ? (
+                  <a class="link-ink text-sm font-semibold text-ink" href={c.url} target="_blank" rel="noopener">
+                    {t('build.visit')} ↗
+                  </a>
+                ) : (
+                  <span class="text-sm text-ink-muted">{t('build.noLink')}</span>
+                )}
+              </div>
+            </div>
           </li>
         ))
       }
@@ -107,9 +158,23 @@ const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 
       </a>
     </div>
     <ul class="mt-8 grid gap-5 md:grid-cols-2">
+      <li class="repo-card flex flex-col gap-6 overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 p-6 transition-[border-color,box-shadow] duration-300 hover:border-accent/60 md:col-span-2 md:flex-row md:items-center md:gap-10 md:p-8" data-reveal data-spot>
+        <div class="grid h-36 shrink-0 place-items-center rounded-[1.1rem] bg-[#e8e8e8] md:h-40 md:w-64">
+          <ThemeSwitch demo labelPapel={t('build.demoNight')} labelVino={t('build.demoDay')} />
+        </div>
+        <div class="flex-1">
+          <p class="font-mono text-xs text-ink-muted">uiverse.io/juanpabl0svn</p>
+          <h4 class="mt-2 text-xl font-semibold text-ink">{t('build.uiverseTitle')}</h4>
+          <p class="mt-2 max-w-[40rem] leading-relaxed text-ink-muted">{t('build.uiverseBody')}</p>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm text-ink-muted tabular-nums">{uiverseStats}</p>
+            <a class="link-ink text-sm font-semibold text-ink" href={uiverseSwitch.url} target="_blank" rel="noopener">{t('build.uiverseLink')} ↗</a>
+          </div>
+        </div>
+      </li>
       {
         openSource.map((o) => (
-          <li class="repo-card group flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60" data-reveal>
+          <li class="repo-card group flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60" data-reveal data-spot>
             <div class="flex items-center gap-2 border-b border-line bg-paper-shade/70 px-5 py-3">
               <span class="size-2.5 rounded-full bg-crimson/80" />
               <span class="size-2.5 rounded-full bg-coral/80" />

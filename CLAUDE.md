@@ -12,6 +12,9 @@ Página personal de Juan Pablo Sánchez Villegas (ingeniero de sistemas, Medell�
 - `src/scripts/story.ts`: intro del inicio, el hilo rojo y los nudos. La punta del hilo sigue una línea fija de la pantalla (`TIP`, 62% del alto), así llega a cada nudo justo cuando aparece su capítulo.
 - `src/scripts/silk.ts`: la seda roja en Three.js (shader); se carga diferida y se pausa fuera de pantalla.
 - `src/components/Life.astro`: "Fuera del código": polaroids con visor (lightbox) y el video del gym (`public/media/gym.mp4`, sin audio, se reproduce solo cuando está en pantalla). Los pies de foto dicen solo lo que se ve; parentescos, solo los que Juan Pablo nombró.
+- `src/components/ThemeSwitch.astro`: el interruptor de tema es el componente de Juan Pablo en Uiverse (MIT). El cambio de tema usa una View Transition: el tema nuevo crece en círculo desde el interruptor.
+- Scroll suave con Lenis (en `story.ts`), movido por el ticker de GSAP. En táctil queda el scroll nativo y con `prefers-reduced-motion` se apaga.
+- `PENDIENTES.md`: lo que falta (enlaces, capturas, videos) y dónde va cada cosa.
 - `src/components/TechLogo.astro`: logos de tecnologías desde `simple-icons` (CC0), dibujados en el build. Las que no tienen logo (AWS, Azure DevOps, CrewAI) salen como marca de texto.
 - Proyectos open source: `openSource` en `content.ts`; cada dato sale del código del repo público en GitHub.
 - `public/cv/`: los PDF del CV generados con RenderCV.

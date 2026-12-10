@@ -3,8 +3,35 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// Smooth wheel scrolling with Lenis, driven by GSAP's ticker so the thread and ScrollTrigger move in step.
+// Touch keeps the phone's own scrolling, and people who prefer less motion keep the browser's.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis = reducedMotion ? null : new Lenis({ lerp: 0.11, autoRaf: false, anchors: true });
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  // Dialogs (the photo viewer) pause it so the page does not scroll underneath.
+  window.addEventListener('jp:modal', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
+}
+
+// A soft light that follows the pointer over cards marked [data-spot].
+document.addEventListener(
+  'pointermove',
+  (e) => {
+    const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-spot]');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${e.clientX - r.left}px`);
+    card.style.setProperty('--spot-y', `${e.clientY - r.top}px`);
+  },
+  { passive: true },
+);
 
 const main = document.querySelector<HTMLElement>('main');
 const svg = document.querySelector<SVGSVGElement>('[data-thread]');

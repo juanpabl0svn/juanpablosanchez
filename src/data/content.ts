@@ -217,6 +217,44 @@ export const aiWork: { title: L; body: L }[] = [
   },
 ];
 
+/** Websites built for clients. Screenshots live in src/assets/projects. */
+export interface ClientSite {
+  name: string;
+  image: 'deep-empire-bros' | 'exotik-zoo';
+  url?: string;
+  body: L;
+  tech: Tech[];
+}
+
+export const clientSites: ClientSite[] = [
+  {
+    name: 'Deep Empire Bros.',
+    image: 'deep-empire-bros',
+    url: 'https://deepempirebros.com/',
+    body: {
+      es: 'Sitio para una firma de abogados y financieros en Medellín que asesora a empresas en temas legales y financieros. Hecho con Next.js y Tailwind CSS.',
+      en: 'A website for a firm of lawyers and financiers in Medellín that advises companies on legal and financial matters. Built with Next.js and Tailwind CSS.',
+    },
+    tech: [{ name: 'Next.js', icon: 'nextdotjs' }, { name: 'Tailwind CSS', icon: 'tailwindcss' }],
+  },
+  {
+    name: 'Exotik Zoo',
+    image: 'exotik-zoo',
+    body: {
+      es: 'Landing page para una empresa de cuidado de animales exóticos y mascotas: peces, aves, roedores, insectos, perros y gatos. Hecha con React y Tailwind CSS.',
+      en: 'A landing page for an exotic animal and pet care business: fish, birds, rodents, insects, dogs and cats. Built with React and Tailwind CSS.',
+    },
+    tech: [{ name: 'React', icon: 'react' }, { name: 'Tailwind CSS', icon: 'tailwindcss' }],
+  },
+];
+
+/** Juan Pablo's switch on Uiverse (MIT). It is also the theme switch of this site. */
+export const uiverseSwitch = {
+  url: 'https://uiverse.io/juanpabl0svn/mighty-fireant-46',
+  views: '4.1K',
+  saves: '260',
+};
+
 /** Personal and open source work, all public on GitHub. Facts come from each repo's own code. */
 export interface OpenProject {
   name: string;

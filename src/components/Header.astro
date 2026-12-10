@@ -1,5 +1,6 @@
 ---
 import { useTranslations, otherLang } from '@/i18n/utils';
+import ThemeSwitch from './ThemeSwitch.astro';
 import type { Lang } from '@/i18n/ui';
 
 interface Props {
@@ -46,22 +47,7 @@ const nav = [
         {otherLang(lang).toUpperCase()}
         <span class="sr-only">{t('lang.switch')}</span>
       </a>
-      <button
-        type="button"
-        class="grid size-11 cursor-pointer place-items-center rounded-full text-ink-muted transition-colors hover:text-accent"
-        data-theme-toggle
-        data-label-papel={t('theme.toPapel')}
-        data-label-vino={t('theme.toVino')}
-        aria-label={t('theme.toVino')}
-      >
-        <svg class="size-5 [[data-theme=vino]_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
-        </svg>
-        <svg class="hidden size-5 [[data-theme=vino]_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-        </svg>
-      </button>
+      <ThemeSwitch labelPapel={t('theme.toPapel')} labelVino={t('theme.toVino')} />
     </div>
   </div>
 </header>
@@ -72,22 +58,4 @@ const nav = [
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const syncLabel = () => {
-    if (!toggle) return;
-    const isVino = document.documentElement.dataset.theme === 'vino';
-    toggle.setAttribute('aria-label', (isVino ? toggle.dataset.labelPapel : toggle.dataset.labelVino) ?? '');
-  };
-  syncLabel();
-  toggle?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'vino' ? 'papel' : 'vino';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('jp-theme', next);
-    } catch (_) {
-      /* storage unavailable: the choice lasts for this visit */
-    }
-    syncLabel();
-    window.dispatchEvent(new CustomEvent('jp:theme', { detail: next }));
-  });
 </script>
