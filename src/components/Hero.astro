@@ -12,7 +12,7 @@ const t = useTranslations(lang);
 ---
 
 <section class="relative isolate overflow-hidden" aria-labelledby="hero-title" data-hero>
-  <canvas class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0" data-silk aria-hidden="true"></canvas>
+  <canvas class="silk-fade pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0" data-silk aria-hidden="true"></canvas>
   <div class="wrap margin-col grid min-h-[calc(100svh-4rem)] items-center gap-12 py-14 md:grid-cols-[1.55fr_0.85fr] md:py-20">
     <div>
       <p class="text-lg text-ink-muted md:text-xl" data-hero-in>{t('hero.hello')}</p>
@@ -43,7 +43,15 @@ const t = useTranslations(lang);
   <div class="wrap margin-col pb-10">
     <div class="relative">
       <span class="knot !top-1/2 -translate-y-1/2" data-knot="start" aria-hidden="true"></span>
-      <p class="text-sm text-ink-muted">{t('hero.scroll')}</p>
+      <p class="relative z-10 inline-block rounded-full bg-paper/85 px-3 py-1 text-sm text-ink-muted shadow-[0_0_0_1px_var(--line)] backdrop-blur-sm -ml-3">{t('hero.scroll')}</p>
     </div>
   </div>
 </section>
+
+<style>
+  /* Fade the ribbon out before the edge of the hero, so it never ends in a hard cut. */
+  .silk-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  }
+</style>

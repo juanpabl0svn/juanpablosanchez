@@ -2,7 +2,7 @@
 
 Mi página personal: **Construyo, enseño y sigo aprendiendo.**
 
-Hecha con [Astro](https://astro.build), React, Tailwind CSS, [GSAP](https://gsap.com) (ScrollTrigger, SplitText y DrawSVG), [Motion](https://motion.dev) y [Three.js](https://threejs.org).
+Hecha con [Astro](https://astro.build), React, Tailwind CSS, [GSAP](https://gsap.com) (ScrollTrigger y SplitText), [Motion](https://motion.dev) [Three.js](https://threejs.org) y logos de [Simple Icons](https://simpleicons.org).
 
 ```bash
 npm install

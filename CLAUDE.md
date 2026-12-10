@@ -9,9 +9,11 @@ Página personal de Juan Pablo Sánchez Villegas (ingeniero de sistemas, Medell�
 ## Dónde está cada cosa
 - `src/data/content.ts`: todos los datos (trabajos, proyectos, servicios, certificados). **Deben decir lo mismo que el CV** (`~/Documents/Juan Pablo Sanchez/CV/*.yaml`, RenderCV). Si cambia el CV, cambia aquí también.
 - `src/i18n/ui.ts`: textos de la interfaz en español e inglés.
-- `src/scripts/story.ts`: intro del inicio, el hilo rojo (DrawSVG + ScrollTrigger) y los nudos.
+- `src/scripts/story.ts`: intro del inicio, el hilo rojo y los nudos. La punta del hilo sigue una línea fija de la pantalla (`TIP`, 62% del alto), así llega a cada nudo justo cuando aparece su capítulo.
 - `src/scripts/silk.ts`: la seda roja en Three.js (shader); se carga diferida y se pausa fuera de pantalla.
-- `src/components/Album.tsx`: álbum de fotos (Motion). Las fotos de caballo y gym van en `Life.astro`.
+- `src/components/Life.astro`: "Fuera del código": polaroids con visor (lightbox) y el video del gym (`public/media/gym.mp4`, sin audio, se reproduce solo cuando está en pantalla). Los pies de foto dicen solo lo que se ve; parentescos, solo los que Juan Pablo nombró.
+- `src/components/TechLogo.astro`: logos de tecnologías desde `simple-icons` (CC0), dibujados en el build. Las que no tienen logo (AWS, Azure DevOps, CrewAI) salen como marca de texto.
+- Proyectos open source: `openSource` en `content.ts`; cada dato sale del código del repo público en GitHub.
 - `public/cv/`: los PDF del CV generados con RenderCV.
 
 ## Marca (sistema de diseño "Juan Pablo Sánchez")
@@ -21,6 +23,6 @@ Página personal de Juan Pablo Sánchez Villegas (ingeniero de sistemas, Medell�
 
 ## Reglas
 - Movimiento: un momento orquestado (intro) y un gesto continuo (el hilo). Todo debe leerse completo con `prefers-reduced-motion`.
-- Fotos con diploma: tapar el número de cédula, firmas y QR antes de publicarlas (ya hecho en `src/assets/photos`).
+- Fotos con diploma: tapar el número de cédula, firmas y QR antes de publicarlas (ya hecho en `src/assets/photos`). Placas de carros y personas de fondo, también (hecho en `infancia-asado.jpg` y en el video del gym).
 - Fotos con amigos: solo con su permiso.
 - Nada interno de Spider Security ni de clientes.

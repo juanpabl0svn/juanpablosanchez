@@ -20,8 +20,8 @@ export const jobs: Job[] = [
     company: 'Spider Security',
     dates: { es: 'oct 2026 — hoy', en: 'Oct 2026 — now' },
     summary: {
-      es: 'Volví para liderar el equipo de desarrollo (3 personas) y modernizar la plataforma: API en Laravel 12, frontend en Next.js, microservicios en Python y una app en Flutter para iOS y Android.',
-      en: 'I came back to lead the development team (3 people) and modernize the platform: a Laravel 12 API, a Next.js frontend, Python microservices and a Flutter app for iOS and Android.',
+      es: 'Volví para liderar el equipo de desarrollo (3 personas) y modernizar la plataforma: API en Laravel 12, frontend en Next.js, microservicios en Python, una app en Flutter para iOS y Android y un primer agente de IA para atención al cliente.',
+      en: 'I came back to lead the development team (3 people) and modernize the platform: a Laravel 12 API, a Next.js frontend, Python microservices, a Flutter app for iOS and Android, and a first AI customer service agent.',
     },
     results: [
       { value: '−69%', label: { es: 'costo mensual de infraestructura, llevándola a código', en: 'monthly infrastructure cost, by moving it to code' } },
@@ -38,7 +38,7 @@ export const jobs: Job[] = [
     },
     results: [
       { value: '5 → 0', label: { es: 'incidencias de producción por semana', en: 'production incidents per week' } },
-      { value: '5 min → 30 s', label: { es: 'respuesta del chat con clientes, con un agente de IA', en: 'customer chat response time, with an AI agent' } },
+      { value: '5 min → 30 s', label: { es: 'respuesta del chat con clientes, con agentes de IA de ventas', en: 'customer chat response time, with AI sales agents' } },
       { value: '−30%', label: { es: 'tiempo de recuperación ante fallas (MTTR)', en: 'mean time to recovery (MTTR)' } },
     ],
   },
@@ -67,10 +67,18 @@ export const jobs: Job[] = [
 export interface Project {
   title: L;
   body: L;
-  tags: string[];
+  tags: (string | L)[];
 }
 
 export const projects: Project[] = [
+  {
+    title: { es: 'Agentes de IA que venden', en: 'AI agents that sell' },
+    body: {
+      es: 'En Heavy Mogul, agentes que cotizan, identifican la intención, el producto (incluso por una foto) y el cliente, y le asignan el caso al vendedor indicado. El chat pasó de unos 5 minutos a unos 30 segundos de respuesta, y una persona entra cuando hace falta.',
+      en: 'At Heavy Mogul, agents that quote, identify the intent, the product (even from a photo) and the customer, and route each case to the right salesperson. Chat response time went from about 5 minutes to about 30 seconds, and a person steps in when needed.',
+    },
+    tags: [{ es: 'Agentes de IA', en: 'AI agents' }, { es: 'Visión', en: 'Vision' }, { es: 'Enrutamiento', en: 'Routing' }, { es: 'Escalamiento humano', en: 'Human handoff' }],
+  },
   {
     title: { es: 'Motor de Ventas Autónomo', en: 'Autonomous Sales Engine' },
     body: {
@@ -88,12 +96,12 @@ export const projects: Project[] = [
     tags: ['RabbitMQ', 'DLQ', 'Kubernetes'],
   },
   {
-    title: { es: 'Un chat que responde en segundos', en: 'A chat that answers in seconds' },
+    title: { es: 'Un agente que atiende a los clientes', en: 'An agent that answers customers' },
     body: {
-      es: 'Un agente de IA para el chat con clientes bajó la respuesta de unos 5 minutos a unos 30 segundos, y le pasa la conversación a una persona cuando no está seguro.',
-      en: 'An AI agent for customer chat cut response time from about 5 minutes to about 30 seconds, and hands the conversation to a person when it is not confident.',
+      es: 'En Spider Security construí la primera versión de un agente de IA que responde las preguntas frecuentes de los clientes de Terque. El siguiente paso: llevarlo al siguiente nivel.',
+      en: 'At Spider Security I built the first version of an AI agent that answers frequently asked questions from Terque customers. Next step: taking it to the next level.',
     },
-    tags: ['IA', 'Fallbacks', 'AWS'],
+    tags: [{ es: 'Agente de IA', en: 'AI agent' }, { es: 'Atención al cliente', en: 'Customer service' }, 'Terque'],
   },
   {
     title: { es: 'Una plataforma más barata y más segura', en: 'A cheaper, safer platform' },
@@ -113,11 +121,181 @@ export const projects: Project[] = [
   },
 ];
 
-export const stack: { group: L; items: string }[] = [
-  { group: { es: 'Backend', en: 'Backend' }, items: 'Laravel · Java 17 y Spring Boot 3 · Python · NestJS · Node.js' },
-  { group: { es: 'Frontend y móvil', en: 'Frontend and mobile' }, items: 'Next.js · React · TypeScript · Flutter · Tailwind CSS' },
-  { group: { es: 'Nube y DevOps', en: 'Cloud and DevOps' }, items: 'AWS · OpenTofu/Terraform · Kubernetes · Docker · Azure DevOps · GitHub Actions' },
-  { group: { es: 'Seguridad y datos', en: 'Security and data' }, items: 'Cloudflare · ISO/IEC 27001 · PostgreSQL · Redis · RabbitMQ · SQS' },
+/** Logos come from simple-icons (CC0) by slug; items without a slug show as a word mark. */
+export interface Tech {
+  name: string;
+  icon?: string;
+}
+
+export const stack: { group: L; items: Tech[] }[] = [
+  {
+    group: { es: 'Backend', en: 'Backend' },
+    items: [
+      { name: 'Laravel', icon: 'laravel' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'Java 17', icon: 'openjdk' },
+      { name: 'Spring Boot 3', icon: 'springboot' },
+      { name: 'Python', icon: 'python' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'NestJS', icon: 'nestjs' },
+      { name: 'Node.js', icon: 'nodedotjs' },
+    ],
+  },
+  {
+    group: { es: 'Frontend y móvil', en: 'Frontend and mobile' },
+    items: [
+      { name: 'Next.js', icon: 'nextdotjs' },
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Flutter', icon: 'flutter' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss' },
+      { name: 'Angular', icon: 'angular' },
+      { name: 'Astro', icon: 'astro' },
+    ],
+  },
+  {
+    group: { es: 'Nube y DevOps', en: 'Cloud and DevOps' },
+    items: [
+      { name: 'AWS' },
+      { name: 'Kubernetes', icon: 'kubernetes' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'OpenTofu', icon: 'opentofu' },
+      { name: 'Terraform', icon: 'terraform' },
+      { name: 'Azure DevOps' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'NGINX', icon: 'nginx' },
+    ],
+  },
+  {
+    group: { es: 'Datos, colas y seguridad', en: 'Data, queues and security' },
+    items: [
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'Redis', icon: 'redis' },
+      { name: 'RabbitMQ', icon: 'rabbitmq' },
+      { name: 'Cloudflare', icon: 'cloudflare' },
+      { name: 'Sentry', icon: 'sentry' },
+      { name: 'SonarQube', icon: 'sonarqubeserver' },
+    ],
+  },
+  {
+    group: { es: 'IA', en: 'AI' },
+    items: [
+      { name: 'Claude Code', icon: 'claude' },
+      { name: 'API de Claude', icon: 'anthropic' },
+      { name: 'Gemini y Google ADK', icon: 'googlegemini' },
+      { name: 'LangChain', icon: 'langchain' },
+      { name: 'CrewAI' },
+      { name: 'RAG con pgvector' },
+      { name: 'Cursor', icon: 'cursor' },
+    ],
+  },
+];
+
+/** How I work with AI day to day: shown as a short band in "Construyo". */
+export const aiWork: { title: L; body: L }[] = [
+  {
+    title: { es: 'Agentes en producción', en: 'Agents in production' },
+    body: {
+      es: 'Agentes de ventas que cotizan, entienden la intención, reconocen productos por foto y asignan al vendedor; y un agente de atención al cliente para Terque.',
+      en: 'Sales agents that quote, understand intent, recognize products from photos and route to a salesperson; and a customer service agent for Terque.',
+    },
+  },
+  {
+    title: { es: 'Ingeniería de agentes y prompts', en: 'Agent and prompt engineering' },
+    body: {
+      es: 'Diseño workflows con herramientas, contexto con RAG, reglas duras donde el modelo no debe decidir (como los descuentos) y escalamiento a una persona.',
+      en: 'I design workflows with tools, context with RAG, hard rules where the model should not decide (like discounts) and handoff to a person.',
+    },
+  },
+  {
+    title: { es: 'Claude Code todos los días', en: 'Claude Code every day' },
+    body: {
+      es: 'Trabajo con Claude Code y la API de Claude para construir, revisar y documentar más rápido, sin soltar el criterio ni las pruebas.',
+      en: 'I work with Claude Code and the Claude API to build, review and document faster, without giving up judgment or tests.',
+    },
+  },
+];
+
+/** Personal and open source work, all public on GitHub. Facts come from each repo's own code. */
+export interface OpenProject {
+  name: string;
+  repos: string[];
+  title: L;
+  body: L;
+  tree: string[];
+  tech: Tech[];
+  stars?: number;
+}
+
+export const openSource: OpenProject[] = [
+  {
+    name: 'rappi-u',
+    repos: ['rapi-u-delivery', 'rappi-u-api'],
+    title: { es: 'Rappi U: domicilios en la universidad', en: 'Rappi U: campus deliveries' },
+    body: {
+      es: 'App móvil en Flutter para repartidores (Riverpod, go_router) y una API en Spring Boot 3 con Clean Architecture: dominio, casos de uso e infraestructura separados, JPA y documentación OpenAPI.',
+      en: 'A Flutter app for couriers (Riverpod, go_router) and a Spring Boot 3 API with Clean Architecture: domain, use cases and infrastructure kept apart, JPA and OpenAPI docs.',
+    },
+    tree: ['lib/screens', 'lib/infraestructure/providers', 'src/…/domain/repositories', 'src/…/application/usecases', 'docker-compose.yml'],
+    tech: [{ name: 'Flutter', icon: 'flutter' }, { name: 'Spring Boot', icon: 'springboot' }, { name: 'Docker', icon: 'docker' }],
+  },
+  {
+    name: 'payment-app',
+    repos: ['payment-app'],
+    title: { es: 'Payment App: pagos en línea', en: 'Payment App: online payments' },
+    body: {
+      es: 'Frontend en React con Vite y Redux Toolkit, backend en NestJS con Prisma y Swagger, MySQL y la pasarela Wompi en modo de pruebas. Todo con Docker Compose y desplegado en AWS EC2.',
+      en: 'A React front end with Vite and Redux Toolkit, a NestJS back end with Prisma and Swagger, MySQL and the Wompi gateway in test mode. All on Docker Compose, deployed to AWS EC2.',
+    },
+    tree: ['payment-app-front/src', 'payment-app-back/src/transactions', 'payment-app-back/prisma', 'docker-compose.yml'],
+    tech: [{ name: 'React', icon: 'react' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Prisma', icon: 'prisma' }, { name: 'MySQL', icon: 'mysql' }],
+  },
+  {
+    name: 'social-media-app',
+    repos: ['social-media-app'],
+    title: { es: 'Una red social estilo Instagram', en: 'An Instagram-style social network' },
+    body: {
+      es: 'Angular con SSR y Tailwind, pruebas de punta a punta con Cypress; detrás, NestJS con Prisma, Socket.io para el tiempo real y Firebase para los archivos. Con análisis en SonarQube.',
+      en: 'Angular with SSR and Tailwind, end-to-end tests with Cypress; behind it, NestJS with Prisma, Socket.io for real time and Firebase for files. Analyzed with SonarQube.',
+    },
+    tree: ['front/src', 'front/cypress', 'back/src/modules', 'back/prisma', 'sonar-project.properties'],
+    tech: [{ name: 'Angular', icon: 'angular' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Socket.io', icon: 'socketdotio' }, { name: 'Cypress', icon: 'cypress' }],
+  },
+  {
+    name: 'real-state-front',
+    repos: ['real-state-front'],
+    title: { es: 'Plataforma inmobiliaria', en: 'Real estate platform' },
+    body: {
+      es: 'Next.js con Prisma, NextAuth y Supabase, archivos en S3, formularios con React Hook Form, textos en varios idiomas y contenedores con Docker.',
+      en: 'Next.js with Prisma, NextAuth and Supabase, files on S3, forms with React Hook Form, multi-language copy and Docker containers.',
+    },
+    tree: ['src/app', 'src/components', 'src/i18n', 'prisma', 'docker-compose.yml'],
+    tech: [{ name: 'Next.js', icon: 'nextdotjs' }, { name: 'Prisma', icon: 'prisma' }, { name: 'Supabase', icon: 'supabase' }, { name: 'Docker', icon: 'docker' }],
+  },
+  {
+    name: 'nestjs-template',
+    repos: ['nestjs-template'],
+    stars: 1,
+    title: { es: 'Plantilla para APIs en NestJS', en: 'NestJS API template' },
+    body: {
+      es: 'El punto de partida que uso para APIs: NestJS sobre Fastify, Prisma, autenticación con JWT y Passport, WebSockets y pruebas con Jest.',
+      en: 'The starting point I use for APIs: NestJS on Fastify, Prisma, JWT and Passport auth, WebSockets and Jest tests.',
+    },
+    tree: ['src', 'prisma', 'test', 'nest-cli.json'],
+    tech: [{ name: 'NestJS', icon: 'nestjs' }, { name: 'Fastify', icon: 'fastify' }, { name: 'Prisma', icon: 'prisma' }, { name: 'Jest', icon: 'jest' }],
+  },
+  {
+    name: 'CIC',
+    repos: ['CIC'],
+    title: { es: 'CRUD con FastAPI y Angular', en: 'CRUD with FastAPI and Angular' },
+    body: {
+      es: 'Prueba técnica: API en FastAPI con SQLAlchemy y MySQL, frontend en Angular 17 con Tailwind, búsqueda en tiempo real y todo en Docker Compose.',
+      en: 'A technical test: a FastAPI API with SQLAlchemy and MySQL, an Angular 17 front end with Tailwind, live search, all on Docker Compose.',
+    },
+    tree: ['back/src', 'front/src', 'docker-compose.yml'],
+    tech: [{ name: 'FastAPI', icon: 'fastapi' }, { name: 'Angular', icon: 'angular' }, { name: 'MySQL', icon: 'mysql' }, { name: 'Docker', icon: 'docker' }],
+  },
 ];
 
 export const teaching: { title: L; body: L }[] = [
@@ -144,15 +322,37 @@ export const teaching: { title: L; body: L }[] = [
   },
 ];
 
-export const certs: { name: string; issuer: string }[] = [
-  { name: 'Designing Event-Driven Architectures', issuer: 'AWS' },
-  { name: 'Scrum Foundation Professional Certificate (SFPC)', issuer: 'CertiProf' },
+export interface Cert {
+  name: string;
+  issuer: string;
+  url?: string;
+}
+
+export const certs: Cert[] = [
+  { name: 'Designing Event-Driven Architectures', issuer: 'AWS Training & Certification' },
+  {
+    name: 'Scrum Foundation Professional Certificate (SFPC)',
+    issuer: 'CertiProf',
+    url: 'https://www.credly.com/badges/3c9eedad-0ea0-43dc-bee9-28ff929f7694/public_url',
+  },
   { name: 'MIPG — Modelo Integrado de Planeación y Gestión', issuer: 'Gobierno de Colombia' },
-  { name: 'AWS Educate — Introduction to Cloud 101', issuer: 'AWS' },
-  { name: 'Design Thinking for Innovation', issuer: 'University of Virginia · Coursera' },
+  {
+    name: 'AWS Educate — Introduction to Cloud 101',
+    issuer: 'AWS',
+    url: 'https://www.credly.com/badges/808abcec-dd1e-4150-9147-61785e2bf79e/public_url',
+  },
+  {
+    name: 'Design Thinking for Innovation',
+    issuer: 'University of Virginia · Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/records/PCCPH2PAL74A',
+  },
 ];
 
 export const learningNow: L[] = [
+  {
+    es: 'IA: ingeniería de agentes y workflows con Claude Code y la API de Claude. Lo próximo es llevar el agente de atención de Terque al siguiente nivel.',
+    en: 'AI: agent and workflow engineering with Claude Code and the Claude API. Next up is taking the Terque customer service agent to the next level.',
+  },
   {
     es: 'Inglés: tengo B2 certificado por la universidad y me estoy preparando para el EF SET.',
     en: 'English: I have a B2 certified by my university and I am preparing for the EF SET.',
@@ -193,10 +393,10 @@ export const services: { title: L; body: L }[] = [
     },
   },
   {
-    title: { es: 'Automatización con IA', en: 'AI automation' },
+    title: { es: 'Agentes de IA para tu negocio', en: 'AI agents for your business' },
     body: {
-      es: 'Agentes y chats con IA que se conectan a tus sistemas y saben cuándo pasarle el caso a una persona.',
-      en: 'AI agents and chats that connect to your systems and know when to hand the case to a person.',
+      es: 'Agentes que cotizan, atienden y clasifican casos conectados a tus sistemas, con reglas claras y una persona cuando hace falta. Los construyo con Claude, Gemini y Google ADK.',
+      en: 'Agents that quote, answer and sort cases, connected to your systems, with clear rules and a person when needed. I build them with Claude, Gemini and Google ADK.',
     },
   },
 ];

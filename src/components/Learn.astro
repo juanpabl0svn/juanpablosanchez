@@ -5,12 +5,15 @@ import degreePhoto from '@/assets/photos/grado-diploma.jpg';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import { certs, learningNow } from '@/data/content';
+import TechLogo from './TechLogo.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const sealIcon = (issuer: string) => (issuer.includes('Coursera') ? 'coursera' : issuer.includes('CertiProf') ? 'credly' : undefined);
+const sealName = (issuer: string) => (issuer.startsWith('AWS') ? 'AWS' : issuer.startsWith('Gobierno') ? 'Gobierno Colombia' : issuer);
 const degree =
   lang === 'es'
     ? { title: 'Ingeniero de Sistemas', place: 'Universidad de Medellín', date: 'Me gradué el 4 de septiembre de 2026.' }
@@ -21,7 +24,7 @@ const degree =
   <div class="wrap margin-col relative">
     <SectionHead id="aprendo" title={t('learn.title')} lead={t('learn.lead')} />
     <div class="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-      <figure class="overflow-hidden rounded-[2rem] bg-paper-shade" data-reveal>
+      <figure class="overflow-hidden rounded-[2rem] bg-paper-shade md:sticky md:top-28" data-reveal>
         <Image
           src={degreePhoto}
           alt={t('learn.degreeAlt')}
@@ -38,22 +41,61 @@ const degree =
         </div>
 
         <h3 class="mt-14 mb-5 text-sm font-semibold tracking-wide text-ink-muted">{t('learn.certs')}</h3>
-        <ul class="divide-y divide-line border-y border-line" data-reveal>
+        <ul class="grid gap-4 sm:grid-cols-2">
           {
             certs.map((c) => (
-              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <span class="font-medium text-ink">{c.name}</span>
-                <span class="text-sm text-ink-muted sm:text-right">{c.issuer}</span>
+              <li class="cert relative flex flex-col rounded-[1.1rem] bg-paper/80 p-5 pt-6 transition-transform duration-300 hover:-translate-y-0.5" data-reveal>
+                <span class="cert-seal" aria-hidden="true">
+                  <TechLogo tech={{ name: sealName(c.issuer), icon: sealIcon(c.issuer) }} size={18} bare />
+                </span>
+                <p class="pr-10 text-xs font-semibold tracking-wide text-accent">{c.issuer}</p>
+                <p class="mt-2 font-semibold leading-snug text-ink">{c.name}</p>
+                {c.url ? (
+                  <a class="link-ink mt-auto pt-4 text-sm font-semibold text-ink" href={c.url} target="_blank" rel="noopener">
+                    {t('learn.verify')} ↗
+                  </a>
+                ) : (
+                  <p class="mt-auto pt-4 text-sm text-ink-muted">{t('learn.noLink')}</p>
+                )}
               </li>
             ))
           }
         </ul>
 
         <h3 class="mt-14 mb-5 text-sm font-semibold tracking-wide text-ink-muted">{t('learn.now')}</h3>
-        <ul class="space-y-4" data-reveal>
+        <ul class="space-y-4 border-l-2 border-accent/40 pl-5" data-reveal>
           {learningNow.map((item) => <li class="leading-relaxed text-ink-muted">{item[lang]}</li>)}
         </ul>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .cert {
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      inset 0 0 0 5px color-mix(in oklab, var(--paper) 80%, transparent),
+      inset 0 0 0 6px color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+  .cert:hover {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 50%, transparent),
+      inset 0 0 0 5px color-mix(in oklab, var(--paper) 80%, transparent),
+      inset 0 0 0 6px color-mix(in oklab, var(--accent) 55%, transparent),
+      0 20px 40px -28px color-mix(in oklab, var(--wine) 70%, transparent);
+  }
+  .cert-seal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 10%, var(--paper));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+</style>

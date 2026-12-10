@@ -1,0 +1,36 @@
+---
+// A technology mark: the simple-icons logo (CC0) drawn in the current text color, or a word mark when there is none.
+// Rendered at build time, so no icon library ships to the browser.
+import * as icons from 'simple-icons';
+import type { Tech } from '@/data/content';
+
+interface Props {
+  tech: Tech;
+  size?: number;
+  class?: string;
+  /** word mark without its frame (when the container already draws one) */
+  bare?: boolean;
+}
+const { tech, size = 28, class: className, bare = false } = Astro.props;
+type Icon = { path: string; title: string };
+const key = tech.icon ? `si${tech.icon[0].toUpperCase()}${tech.icon.slice(1)}` : '';
+const icon = key ? ((icons as unknown as Record<string, Icon>)[key] ?? null) : null;
+const words = tech.name.split(/[\s.]+/).filter(Boolean);
+const initials = words.length === 1 && words[0].length <= 4 ? words[0] : words.slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+
+{
+  icon ? (
+    <svg viewBox="0 0 24 24" width={size} height={size} class={className} fill="currentColor" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  ) : (
+    <span
+      class:list={['inline-grid place-items-center rounded-md font-bold tracking-tight', !bare && 'border-[1.5px] border-current', className]}
+      style={`min-width:${size}px;height:${size}px;padding:0 2px;font-size:${Math.max(9, Math.round(size * (initials.length > 2 ? 0.3 : 0.38)))}px`}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}

@@ -1,14 +1,19 @@
 ---
 import { getImage } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
-import Album from './Album';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
-import togaArbol from '@/assets/photos/toga-arbol.jpg';
+import familia from '@/assets/photos/familia-grado.jpg';
+import perros from '@/assets/photos/salida-perros.jpg';
+import mirador from '@/assets/photos/amigos-mirador.jpg';
+import asado from '@/assets/photos/infancia-asado.jpg';
+import gafas from '@/assets/photos/infancia-gafas.jpg';
+import restaurante from '@/assets/photos/amigos-restaurante.jpg';
+import vaquitas from '@/assets/photos/selfie-vaquitas.jpg';
 import ceremonia from '@/assets/photos/ceremonia-escenario.jpg';
-import companero from '@/assets/photos/toga-companero-fuente.jpg';
+import carro from '@/assets/photos/evento-carro.jpg';
+import togaArbol from '@/assets/photos/toga-arbol.jpg';
 import amigoTraje from '@/assets/photos/amigo-fuente-traje.jpg';
-import auditorio from '@/assets/photos/toga-auditorio.jpg';
 
 interface Props {
   lang: Lang;
@@ -16,26 +21,272 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Order and captions of the album. Horse riding and gym videos/photos go here when they arrive.
+// Captions only say what the photo shows; relationships are named only where Juan Pablo named them.
+// Private details (ID number, signatures, QR code, a car plate) are blurred in the source files.
 const raw = [
-  { img: togaArbol, es: 'El día del grado, bajo los árboles de la U.', en: 'Graduation day, under the trees on campus.' },
-  { img: companero, es: 'Con un compañero de carrera, en la fuente.', en: 'With a classmate, by the fountain.' },
-  { img: ceremonia, es: 'La ceremonia, 4 de septiembre de 2026.', en: 'The ceremony, September 4, 2026.' },
+  { img: perros, es: 'En una salida de perros.', en: 'Out on a dog walk.' },
+  { img: mirador, es: 'De paseo con amigos.', en: 'A day out with friends.' },
+  { img: asado, es: 'De pequeño, alrededor de un asado. Me siguen encantando.', en: 'As a kid, around a barbecue. I still love them.' },
+  { img: restaurante, es: 'Con amigos, en la mesa.', en: 'With friends, around the table.' },
+  { img: gafas, es: 'De pequeño, ya con gafas oscuras.', en: 'As a kid, already in sunglasses.' },
+  { img: vaquitas, es: 'Planes con mi gente.', en: 'Plans with my people.' },
+  { img: ceremonia, es: 'La ceremonia de grado, 4 de septiembre de 2026.', en: 'The graduation ceremony, September 4, 2026.' },
+  { img: carro, es: 'Listos para un evento.', en: 'Ready for an event.' },
+  { img: togaArbol, es: 'Bajo los árboles de la U, el día del grado.', en: 'Under the trees on campus, graduation day.' },
   { img: amigoTraje, es: 'Con un amigo, celebrando.', en: 'With a friend, celebrating.' },
-  { img: auditorio, es: 'Con el diploma en la mano.', en: 'Diploma in hand.' },
 ];
 
-const photos = await Promise.all(
-  raw.map(async (p) => {
-    const out = await getImage({ src: p.img, width: 720, format: 'webp' });
-    return { src: out.src, width: out.attributes.width as number, height: out.attributes.height as number, caption: p[lang] };
-  }),
-);
+const toPhoto = async (src: ImageMetadata, caption: string) => {
+  const thumb = await getImage({ src, width: Math.min(640, src.width), format: 'webp' });
+  const large = await getImage({ src, width: Math.min(1600, src.width), format: 'webp' });
+  return {
+    thumb: thumb.src,
+    large: large.src,
+    width: thumb.attributes.width as number,
+    height: thumb.attributes.height as number,
+    caption,
+  };
+};
+
+const featured = await toPhoto(familia, lang === 'es' ? 'El día del grado, con mi familia.' : 'Graduation day, with my family.');
+const photos = await Promise.all(raw.map((p) => toPhoto(p.img, p[lang])));
+const all = [featured, ...photos];
+const loves = t('life.loves').split(' · ');
 ---
 
 <section id="fuera-del-codigo" class="scroll-mt-20 py-24 md:py-36" aria-labelledby="fuera-del-codigo-title">
   <div class="wrap margin-col relative">
     <SectionHead id="fuera-del-codigo" title={t('life.title')} lead={t('life.lead')} />
-    <Album client:visible photos={photos} labels={{ hint: t('life.hint'), prev: t('life.prev'), next: t('life.next') }} />
+
+    <ul class="-mt-6 mb-12 flex flex-wrap gap-2.5 md:-mt-10" aria-label={t('life.lovesLabel')}>
+      {loves.map((l) => <li class="rounded-full bg-paper-shade px-4 py-2 text-sm font-semibold text-ink shadow-[inset_0_0_0_1px_var(--line)]">{l}</li>)}
+    </ul>
+
+    <div class="grid items-start gap-6 md:grid-cols-[1.55fr_0.75fr] md:gap-8">
+      <button type="button" class="polaroid polaroid-big text-left" style="--r:-1.2deg" data-photo="0">
+        <img
+          src={featured.thumb}
+          srcset={`${featured.thumb} 640w, ${featured.large} 1600w`}
+          sizes="(min-width: 768px) 55vw, 90vw"
+          width={featured.width}
+          height={featured.height}
+          alt={featured.caption}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="polaroid-caption">{featured.caption}</span>
+      </button>
+
+      <figure class="polaroid" style="--r:2deg">
+        <video
+          class="aspect-[480/620] w-full rounded-[0.7rem] bg-paper-shade object-cover"
+          src="/media/gym.mp4"
+          poster="/media/gym-poster.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label={t('life.gymAlt')}
+          data-gym
+        ></video>
+        <figcaption class="polaroid-caption">
+          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-gym-dot aria-hidden="true"></span>{t('life.gym')}
+        </figcaption>
+        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-gym-toggle hidden>
+          {t('life.play')}
+        </button>
+      </figure>
+    </div>
+
+    <ul class="mt-8 columns-2 gap-5 md:columns-3 lg:columns-4">
+      {
+        photos.map((p, i) => (
+          <li class="mb-5 break-inside-avoid">
+            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 1}>
+              <img src={p.thumb} width={p.width} height={p.height} alt={p.caption} loading="lazy" decoding="async" />
+              <span class="polaroid-caption">{p.caption}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm text-ink-muted">{t('life.hint')}</p>
   </div>
+
+  <dialog class="lightbox" aria-label={t('life.viewer')} data-lightbox>
+    <figure class="flex max-h-full flex-col items-center">
+      <img class="max-h-[78vh] w-auto rounded-[0.8rem] object-contain" alt="" data-lb-img />
+      <figcaption class="serif-line mt-4 text-center text-lg text-[#fff3ec]" data-lb-caption></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-prev" aria-label={t('life.prev')} data-lb-prev>‹</button>
+    <button type="button" class="lb-btn lb-next" aria-label={t('life.next')} data-lb-next>›</button>
+    <button type="button" class="lb-btn lb-close" aria-label={t('life.close')} data-lb-close>×</button>
+  </dialog>
+  <script type="application/json" data-lb-photos set:html={JSON.stringify(all.map((p) => ({ src: p.large, caption: p.caption })))} />
 </section>
+
+<script>
+  // Photo viewer and the gym clip. Plain DOM, no framework: this section has no other state.
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const data = document.querySelector<HTMLScriptElement>('[data-lb-photos]');
+  const list: { src: string; caption: string }[] = data ? JSON.parse(data.textContent || '[]') : [];
+  const img = dialog?.querySelector<HTMLImageElement>('[data-lb-img]');
+  const cap = dialog?.querySelector<HTMLElement>('[data-lb-caption]');
+  let current = 0;
+  const show = (i: number) => {
+    if (!dialog || !img || !cap || !list.length) return;
+    current = (i + list.length) % list.length;
+    img.src = list[current].src;
+    img.alt = list[current].caption;
+    cap.textContent = list[current].caption;
+    if (!dialog.open) dialog.showModal();
+  };
+  document.querySelectorAll<HTMLElement>('[data-photo]').forEach((el) =>
+    el.addEventListener('click', () => show(Number(el.dataset.photo))),
+  );
+  dialog?.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('[data-lb-next]')?.addEventListener('click', () => show(current + 1));
+  dialog?.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  // The gym clip plays only while it is on screen, and never by itself for people who prefer less motion.
+  const video = document.querySelector<HTMLVideoElement>('[data-gym]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-gym-toggle]');
+  const dot = document.querySelector<HTMLElement>('[data-gym-dot]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video) {
+    const setDot = () => dot?.classList.toggle('opacity-30', video.paused);
+    video.addEventListener('play', setDot);
+    video.addEventListener('pause', setDot);
+    if (reduce && toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        if (video.paused) void video.play();
+        else video.pause();
+      });
+    } else {
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        },
+        { threshold: 0.35 },
+      ).observe(video);
+    }
+    setDot();
+  }
+</script>
+
+<style>
+  .polaroid {
+    position: relative;
+    display: block;
+    padding: 0.6rem 0.6rem 0;
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--paper) 92%, white);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 22px 44px -30px color-mix(in oklab, var(--wine) 75%, transparent);
+    transform: rotate(var(--r, 0deg));
+    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease;
+    cursor: zoom-in;
+  }
+  :global([data-theme='vino']) .polaroid {
+    background: var(--paper-shade);
+  }
+  figure.polaroid {
+    cursor: default;
+  }
+  .polaroid:hover,
+  .polaroid:focus-visible {
+    transform: rotate(0deg) translateY(-4px) scale(1.015);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent),
+      0 30px 60px -32px color-mix(in oklab, var(--wine) 80%, transparent);
+  }
+  .polaroid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.7rem;
+    background: var(--paper-shade);
+  }
+  .polaroid-big img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .polaroid-caption {
+    display: block;
+    padding: 0.75rem 0.3rem 0.9rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .lightbox {
+    max-width: min(94vw, 76rem);
+    max-height: 94vh;
+    margin: auto;
+    padding: 3.5rem 3.5rem 1.5rem;
+    background: transparent;
+    overflow: visible;
+  }
+  .lightbox::backdrop {
+    background: color-mix(in oklab, #1c0308 88%, transparent);
+    backdrop-filter: blur(4px);
+  }
+  .lb-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #fff3ec;
+    background: color-mix(in oklab, #fff3ec 14%, transparent);
+    transition: background-color 200ms ease;
+  }
+  .lb-prev {
+    left: 0.75rem;
+  }
+  .lb-next {
+    right: 0.75rem;
+  }
+  .lb-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+  }
+  @media (min-width: 768px) {
+    .lb-prev {
+      left: 1.5rem;
+    }
+    .lb-next {
+      right: 1.5rem;
+    }
+    .lb-close {
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+  }
+  .lb-btn:hover {
+    background: color-mix(in oklab, #fff3ec 26%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid {
+      transition: none;
+    }
+  }
+</style>

@@ -1,14 +1,17 @@
 ---
 import SectionHead from './SectionHead.astro';
+import TechLogo from './TechLogo.astro';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
-import { jobs, projects, stack } from '@/data/content';
+import { jobs, projects, stack, aiWork, openSource, links } from '@/data/content';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const tag = (x: string | Record<Lang, string>) => (typeof x === 'string' ? x : x[lang]);
+const projectSpan = (i: number) => (i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 'md:col-span-3' : 'md:col-span-2');
 ---
 
 <section id="construyo" class="scroll-mt-20 py-24 md:py-36" aria-labelledby="construyo-title">
@@ -47,14 +50,34 @@ const t = useTranslations(lang);
       }
     </ol>
 
+    <!-- How I work with AI: a dark band, the one loud moment of the chapter -->
+    <div class="ai-band relative mt-24 overflow-hidden rounded-[2rem] p-8 md:p-12" data-reveal>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <TechLogo tech={{ name: 'Claude', icon: 'claude' }} size={34} class="text-coral" />
+        <h3 class="serif-line text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight">{t('build.ai')}</h3>
+      </div>
+      <p class="mt-4 max-w-[44rem] text-lg leading-relaxed opacity-85">{t('build.aiLead')}</p>
+      <ul class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          aiWork.map((a, i) => (
+            <li class="border-t border-current/20 pt-5">
+              <p class="text-sm tabular-nums opacity-60">0{i + 1}</p>
+              <p class="mt-2 text-lg font-semibold">{a.title[lang]}</p>
+              <p class="mt-2 leading-relaxed opacity-80">{a.body[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <h3 class="mt-24 mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.projects')}</h3>
     <ul class="grid gap-5 md:grid-cols-6">
       {
         projects.map((p, i) => (
           <li
             class:list={[
-              'flex flex-col rounded-[1.5rem] border border-line bg-paper/60 p-7 transition-colors duration-300 hover:border-accent/60',
-              i === 0 ? 'md:col-span-6 md:p-10' : i < 3 ? 'md:col-span-3' : 'md:col-span-3',
+              'flex flex-col rounded-[1.5rem] border border-line bg-paper/60 p-7 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/60',
+              projectSpan(i),
             ]}
             data-reveal
           >
@@ -62,9 +85,9 @@ const t = useTranslations(lang);
               {p.title[lang]}
             </h4>
             <p class:list={['mt-3 leading-relaxed text-ink-muted', i === 0 ? 'max-w-[46rem] text-lg' : '']}>{p.body[lang]}</p>
-            <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label={lang === "es" ? "Tecnologías" : "Technologies"}>
-              {p.tags.map((tag) => (
-                <li class="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{tag}</li>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label={t('build.techLabel')}>
+              {p.tags.map((x) => (
+                <li class="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-muted">{tag(x)}</li>
               ))}
             </ul>
           </li>
@@ -72,16 +95,91 @@ const t = useTranslations(lang);
       }
     </ul>
 
+    <!-- Personal and open source work -->
+    <div class="mt-24 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h3 class="text-sm font-semibold tracking-wide text-ink-muted">{t('build.open')}</h3>
+        <p class="mt-3 max-w-[38rem] leading-relaxed text-ink-muted">{t('build.openLead')}</p>
+      </div>
+      <a href={links.github} class="btn btn-ghost" target="_blank" rel="noopener">
+        <TechLogo tech={{ name: 'GitHub', icon: 'github' }} size={18} />
+        {t('build.openAll')}
+      </a>
+    </div>
+    <ul class="mt-8 grid gap-5 md:grid-cols-2">
+      {
+        openSource.map((o) => (
+          <li class="repo-card group flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-paper/70 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60" data-reveal>
+            <div class="flex items-center gap-2 border-b border-line bg-paper-shade/70 px-5 py-3">
+              <span class="size-2.5 rounded-full bg-crimson/80" />
+              <span class="size-2.5 rounded-full bg-coral/80" />
+              <span class="size-2.5 rounded-full bg-rose" />
+              <span class="ml-3 truncate font-mono text-xs text-ink-muted">juanpabl0svn/{o.repos[0]}</span>
+              {o.stars ? <span class="ml-auto shrink-0 font-mono text-xs text-ink-muted">★ {o.stars}</span> : null}
+            </div>
+            <pre class="overflow-hidden px-5 pt-4 font-mono text-[0.78rem] leading-relaxed text-ink-muted" aria-hidden="true">{o.tree.map((f, i) => `${i === o.tree.length - 1 ? '└─' : '├─'} ${f}`).join('\n')}</pre>
+            <div class="flex flex-1 flex-col px-5 pt-4 pb-6">
+              <h4 class="text-xl font-semibold text-ink">{o.title[lang]}</h4>
+              <p class="mt-2 leading-relaxed text-ink-muted">{o.body[lang]}</p>
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                <ul class="flex items-center gap-3 text-ink" aria-label={t('build.techLabel')}>
+                  {o.tech.map((x) => (
+                    <li title={x.name}>
+                      <TechLogo tech={x} size={22} />
+                      <span class="sr-only">{x.name}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="flex flex-wrap gap-x-4 gap-y-1">
+                  {o.repos.map((r) => (
+                    <a class="link-ink text-sm font-semibold text-ink" href={`${links.github}/${r}`} target="_blank" rel="noopener">
+                      {o.repos.length > 1 ? r : t('build.code')} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Stack as a wall of marks -->
     <h3 class="mt-24 mb-8 text-sm font-semibold tracking-wide text-ink-muted">{t('build.stack')}</h3>
-    <dl class="grid gap-x-12 gap-y-7 md:grid-cols-2" data-reveal>
+    <div class="space-y-8">
       {
         stack.map((s) => (
-          <div class="border-t border-line pt-4">
-            <dt class="font-semibold text-ink">{s.group[lang]}</dt>
-            <dd class="mt-1.5 leading-relaxed text-ink-muted">{s.items}</dd>
+          <div class="grid gap-4 border-t border-line pt-5 md:grid-cols-[11rem_1fr] md:gap-10" data-reveal>
+            <p class="font-semibold text-ink md:pt-3">{s.group[lang]}</p>
+            <ul class="flex flex-wrap gap-2.5">
+              {s.items.map((x) => (
+                <li class="tech-tile flex items-center gap-2.5 rounded-xl border border-line bg-paper/60 px-3.5 py-2.5 text-ink transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent">
+                  <TechLogo tech={x} size={22} />
+                  <span class="text-sm font-medium">{x.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }
-    </dl>
+    </div>
   </div>
 </section>
+
+<style>
+  .ai-band {
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--crimson) 55%, transparent) 0%, transparent 60%),
+      linear-gradient(160deg, #4e0c1a 0%, #2a0610 100%);
+    color: #fff3ec;
+  }
+  :global([data-theme='vino']) .ai-band {
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--crimson) 45%, transparent) 0%, transparent 60%),
+      linear-gradient(160deg, #3a0a16 0%, #1c0308 100%);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .repo-card:hover {
+    box-shadow: 0 24px 50px -32px color-mix(in oklab, var(--wine) 70%, transparent);
+  }
+</style>
