@@ -1,0 +1,42 @@
+---
+// A short video shown like a printed photo. Muted loop that plays only while on screen (script in Life.astro).
+interface Props {
+  src: string;
+  poster: string;
+  caption: string;
+  alt: string;
+  aspect: string;
+  playLabel: string;
+  rotate?: number;
+  /** labels for a sound toggle, when the clip has sound worth hearing */
+  sound?: { on: string; off: string };
+}
+const { src, poster, caption, alt, aspect, playLabel, rotate = 0, sound } = Astro.props;
+---
+
+<figure class="polaroid" style={`--r:${rotate}deg`}>
+  <video
+    class:list={['w-full rounded-[0.7rem] bg-paper-shade object-cover', aspect]}
+    src={src}
+    poster={poster}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={alt}
+    data-clip
+  ></video>
+  <figcaption class="polaroid-caption">
+    <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{caption}
+  </figcaption>
+  <div class="absolute top-5 right-5 flex gap-2">
+    <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>{playLabel}</button>
+    {
+      sound && (
+        <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-sound data-on={sound.off} data-off={sound.on}>
+          {sound.on}
+        </button>
+      )
+    }
+  </div>
+</figure>

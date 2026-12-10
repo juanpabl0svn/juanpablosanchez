@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
+import Clip from './Clip.astro';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import familia from '@/assets/photos/familia-grado.jpg';
@@ -14,7 +15,6 @@ import ceremonia from '@/assets/photos/ceremonia-escenario.jpg';
 import carro from '@/assets/photos/evento-carro.jpg';
 import togaArbol from '@/assets/photos/toga-arbol.jpg';
 import amigoTraje from '@/assets/photos/amigo-fuente-traje.jpg';
-import caballo from '@/assets/photos/caballo.jpg';
 
 interface Props {
   lang: Lang;
@@ -50,10 +50,30 @@ const toPhoto = async (src: ImageMetadata, caption: string) => {
 };
 
 const featured = await toPhoto(familia, lang === 'es' ? 'Gozando los grados con la familia.' : 'Celebrating graduation with the family.');
-const riding = await toPhoto(caballo, lang === 'es' ? 'Con el vueltiao puesto.' : 'Wearing the vueltiao hat.');
 const photos = await Promise.all(raw.map((p) => toPhoto(p.img, p[lang])));
-const wall = [riding, ...photos];
-const all = [featured, ...wall];
+const all = [featured, ...photos];
+
+// The wall mixes photos and clips, so the videos never sit side by side.
+type Photo = (typeof photos)[number];
+type ClipItem = { src: string; poster: string; caption: string; alt: string; aspect: string; sound?: boolean };
+const grados: ClipItem = { src: '/media/grados.mp4', poster: '/media/grados-poster.jpg', caption: t('life.grads'), alt: t('life.gradsAlt'), aspect: 'aspect-video', sound: true };
+const cabalgata: ClipItem = { src: '/media/caballo.mp4', poster: '/media/caballo-poster.jpg', caption: t('life.horse'), alt: t('life.horseAlt'), aspect: 'aspect-[9/14]' };
+// CSS columns fill top to bottom: this order keeps the two clips in different columns and far apart, on desktop and phone.
+const wall: ({ photo: Photo; index: number } | { clip: ClipItem })[] = [
+  { photo: photos[0], index: 1 },
+  { clip: grados },
+  { photo: photos[1], index: 2 },
+  { photo: photos[2], index: 3 },
+  { photo: photos[3], index: 4 },
+  { photo: photos[4], index: 5 },
+  { photo: photos[5], index: 6 },
+  { photo: photos[6], index: 7 },
+  { photo: photos[7], index: 8 },
+  { photo: photos[8], index: 9 },
+  { photo: photos[9], index: 10 },
+  { clip: cabalgata },
+];
+const tilt = [-2, 1.6, -1, 2.2, -1.8, 1.2];
 const loves = t('life.loves').split(' · ');
 ---
 
@@ -80,77 +100,30 @@ const loves = t('life.loves').split(' · ');
         <span class="polaroid-caption">{featured.caption}</span>
       </button>
 
-      <figure class="polaroid" style="--r:2deg">
-        <video
-          class="aspect-[480/620] w-full rounded-[0.7rem] bg-paper-shade object-cover"
-          src="/media/gym.mp4"
-          poster="/media/gym-poster.jpg"
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-label={t('life.gymAlt')}
-          data-clip
-        ></video>
-        <figcaption class="polaroid-caption">
-          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.gym')}
-        </figcaption>
-        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>
-          {t('life.play')}
-        </button>
-      </figure>
+      <Clip src="/media/gym.mp4" poster="/media/gym-poster.jpg" caption={t('life.gym')} alt={t('life.gymAlt')} aspect="aspect-[480/620]" playLabel={t('life.play')} rotate={2} />
     </div>
 
-    <div class="mt-8 grid items-start gap-6 md:grid-cols-[0.75fr_1.55fr] md:gap-8">
-      <figure class="polaroid order-2 md:order-1" style="--r:-1.6deg">
-        <video
-          class="aspect-[9/14] w-full rounded-[0.7rem] bg-paper-shade object-cover"
-          src="/media/caballo.mp4"
-          poster="/media/caballo-poster.jpg"
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-label={t('life.horseAlt')}
-          data-clip
-        ></video>
-        <figcaption class="polaroid-caption">
-          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.horse')}
-        </figcaption>
-        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>
-          {t('life.play')}
-        </button>
-      </figure>
-      <figure class="polaroid order-1 md:order-2" style="--r:1deg">
-        <video
-          class="aspect-video w-full rounded-[0.7rem] bg-paper-shade object-cover"
-          src="/media/grados.mp4"
-          poster="/media/grados-poster.jpg"
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-label={t('life.gradsAlt')}
-          data-clip
-        ></video>
-        <figcaption class="polaroid-caption">
-          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.grads')}
-        </figcaption>
-        <div class="absolute top-5 right-5 flex gap-2">
-          <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>{t('life.play')}</button>
-          <button type="button" class="btn btn-ghost !min-h-0 !px-3 !py-1.5 text-xs" data-clip-sound data-on={t('life.soundOff')} data-off={t('life.soundOn')}>{t('life.soundOn')}</button>
-        </div>
-      </figure>
-    </div>
-
-    <ul class="mt-8 columns-2 gap-5 md:columns-3 lg:columns-4">
+    <ul class="mt-8 columns-2 gap-5 md:columns-3">
       {
-        wall.map((p, i) => (
+        wall.map((item, i) => (
           <li class="mb-5 break-inside-avoid">
-            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 1}>
-              <img src={p.thumb} width={p.width} height={p.height} alt={p.caption} loading="lazy" decoding="async" />
-              <span class="polaroid-caption">{p.caption}</span>
-            </button>
+            {'clip' in item ? (
+              <Clip
+                src={item.clip.src}
+                poster={item.clip.poster}
+                caption={item.clip.caption}
+                alt={item.clip.alt}
+                aspect={item.clip.aspect}
+                playLabel={t('life.play')}
+                rotate={tilt[i % tilt.length]}
+                sound={item.clip.sound ? { on: t('life.soundOn'), off: t('life.soundOff') } : undefined}
+              />
+            ) : (
+              <button type="button" class="polaroid w-full text-left" style={`--r:${tilt[i % tilt.length]}deg`} data-photo={item.index}>
+                <img src={item.photo.thumb} width={item.photo.width} height={item.photo.height} alt={item.photo.caption} loading="lazy" decoding="async" />
+                <span class="polaroid-caption">{item.photo.caption}</span>
+              </button>
+            )}
           </li>
         ))
       }
@@ -238,7 +211,7 @@ const loves = t('life.loves').split(' · ');
   });
 </script>
 
-<style>
+<style is:global>
   .polaroid {
     position: relative;
     display: block;
@@ -252,7 +225,7 @@ const loves = t('life.loves').split(' · ');
     transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms ease;
     cursor: zoom-in;
   }
-  :global([data-theme='vino']) .polaroid {
+  [data-theme='vino'] .polaroid {
     background: var(--paper-shade);
   }
   figure.polaroid {
