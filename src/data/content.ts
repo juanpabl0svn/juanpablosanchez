@@ -392,7 +392,7 @@ export const certs: Cert[] = [
   {
     name: 'Diplomatura en Herramientas Informáticas de Productividad Empresarial',
     issuer: 'Universidad de Medellín',
-    date: { es: 'terminé en oct 2023', en: 'Completed Oct 2023' },
+    date: { es: 'ene 2022 – oct 2023', en: 'Jan 2022 – Oct 2023' },
     hours: 120,
     file: '/certs/udem-diplomatura-herramientas-productividad.pdf',
   },
