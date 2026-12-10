@@ -340,8 +340,8 @@ export const teaching: { title: L; body: L }[] = [
   {
     title: { es: 'Instructor en UDev', en: 'Instructor at UDev' },
     body: {
-      es: 'Diseñé y di el currículo anual de desarrollo web de UDev, la comunidad de desarrolladores de la Universidad de Medellín: JavaScript, React y fundamentos full stack, con proyectos y revisiones de código.',
-      en: 'I designed and taught the yearly web development curriculum at UDev, the developer community of Universidad de Medellín: JavaScript, React and full stack fundamentals, with projects and code reviews.',
+      es: 'Diseñé y di el currículo de desarrollo web de UDev, la comunidad de desarrolladores de la Universidad de Medellín: JavaScript, React y fundamentos full stack, con proyectos y revisiones de código.',
+      en: 'I designed and taught the web development curriculum at UDev, the developer community of Universidad de Medellín: JavaScript, React and full stack fundamentals, with projects and code reviews.',
     },
   },
   {
