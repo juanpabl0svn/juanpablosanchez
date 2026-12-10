@@ -11,7 +11,7 @@ Pon cada archivo en la ruta indicada y avísame; yo lo conecto. Los enlaces van 
 | Payment App | Captura y enlace en vivo, si sigue en línea (el del README no me cargó) | `src/assets/projects/payment-app.png` |
 | Red social estilo Instagram | Captura | `src/assets/projects/social-media-app.png` |
 | Plataforma inmobiliaria | Captura y enlace, si existe | `src/assets/projects/real-state.png` |
-| Caballos | Ya está la foto de cabalgata; si hay video, mándalo | `public/media/caballo.mp4` |
+| Más videos | Asado, perros o amigos, si tienes (cortos) | `public/media/` |
 | Contacto | ¿Botón de WhatsApp? Sí o no | `links` en `content.ts` |
 
 Recuerda: fotos con otras personas, solo con su permiso.

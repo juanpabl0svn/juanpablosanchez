@@ -50,9 +50,10 @@ const toPhoto = async (src: ImageMetadata, caption: string) => {
 };
 
 const featured = await toPhoto(familia, lang === 'es' ? 'Gozando los grados con la familia.' : 'Celebrating graduation with the family.');
-const riding = await toPhoto(caballo, lang === 'es' ? 'De cabalgata.' : 'Out riding.');
+const riding = await toPhoto(caballo, lang === 'es' ? 'Con el vueltiao puesto.' : 'Wearing the vueltiao hat.');
 const photos = await Promise.all(raw.map((p) => toPhoto(p.img, p[lang])));
-const all = [featured, riding, ...photos];
+const wall = [riding, ...photos];
+const all = [featured, ...wall];
 const loves = t('life.loves').split(' · ');
 ---
 
@@ -101,10 +102,25 @@ const loves = t('life.loves').split(' · ');
     </div>
 
     <div class="mt-8 grid items-start gap-6 md:grid-cols-[0.75fr_1.55fr] md:gap-8">
-      <button type="button" class="polaroid order-2 text-left md:order-1" style="--r:-1.6deg" data-photo="1">
-        <img src={riding.thumb} width={riding.width} height={riding.height} alt={riding.caption} loading="lazy" decoding="async" class="aspect-[9/14] object-cover" />
-        <span class="polaroid-caption">{riding.caption}</span>
-      </button>
+      <figure class="polaroid order-2 md:order-1" style="--r:-1.6deg">
+        <video
+          class="aspect-[9/14] w-full rounded-[0.7rem] bg-paper-shade object-cover"
+          src="/media/caballo.mp4"
+          poster="/media/caballo-poster.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label={t('life.horseAlt')}
+          data-clip
+        ></video>
+        <figcaption class="polaroid-caption">
+          <span class="mr-2 inline-block size-2 rounded-full bg-crimson align-middle transition-opacity" data-clip-dot aria-hidden="true"></span>{t('life.horse')}
+        </figcaption>
+        <button type="button" class="btn btn-ghost absolute top-5 right-5 !min-h-0 !px-3 !py-1.5 text-xs" data-clip-play hidden>
+          {t('life.play')}
+        </button>
+      </figure>
       <figure class="polaroid order-1 md:order-2" style="--r:1deg">
         <video
           class="aspect-video w-full rounded-[0.7rem] bg-paper-shade object-cover"
@@ -129,9 +145,9 @@ const loves = t('life.loves').split(' · ');
 
     <ul class="mt-8 columns-2 gap-5 md:columns-3 lg:columns-4">
       {
-        photos.map((p, i) => (
+        wall.map((p, i) => (
           <li class="mb-5 break-inside-avoid">
-            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 2}>
+            <button type="button" class="polaroid w-full text-left" style={`--r:${[-2, 1.6, -1, 2.2, -1.8, 1.2][i % 6]}deg`} data-photo={i + 1}>
               <img src={p.thumb} width={p.width} height={p.height} alt={p.caption} loading="lazy" decoding="async" />
               <span class="polaroid-caption">{p.caption}</span>
             </button>
