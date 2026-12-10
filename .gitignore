@@ -25,3 +25,5 @@ package-lock.json
 pnpm-lock.yaml
 
 .vercel/
+# git bundles used to move the branch between machines
+*.bundle

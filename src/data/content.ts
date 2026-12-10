@@ -443,5 +443,7 @@ export const links = {
   email: 'juanpablo@yconsultores.com',
   linkedin: 'https://www.linkedin.com/in/juan-pablo-sanchez-villegas/',
   github: 'https://github.com/juanpabl0svn',
+  whatsapp: 'https://wa.me/573004353401',
+  phone: '+57 300 435 3401',
   cv: { es: '/cv/Juan-Pablo-Sanchez-CV-ES.pdf', en: '/cv/Juan-Pablo-Sanchez-CV-EN.pdf' } as L,
 };

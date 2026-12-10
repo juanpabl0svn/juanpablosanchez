@@ -15,7 +15,6 @@ Página personal de Juan Pablo Sánchez Villegas (ingeniero de sistemas, Medell�
 - `src/components/ThemeToggle.astro`: botón de tema (luna/sol). El cambio usa una View Transition: el tema nuevo crece en círculo desde el botón.
 - `src/components/UiverseSwitch.astro`: el switch de Juan Pablo en Uiverse (MIT), en vivo solo en su tarjeta de open source. No usarlo como botón de tema: rompe el estilo de la página.
 - Scroll suave con Lenis (en `story.ts`), movido por el ticker de GSAP. En táctil queda el scroll nativo y con `prefers-reduced-motion` se apaga.
-- `PENDIENTES.md`: lo que falta (enlaces, capturas, videos) y dónde va cada cosa.
 - `src/components/TechLogo.astro`: logos de tecnologías desde `simple-icons` (CC0), dibujados en el build. Las que no tienen logo (AWS, Azure DevOps, CrewAI) salen como marca de texto.
 - Proyectos open source: `openSource` en `content.ts`; cada dato sale del código del repo público en GitHub.
 - `public/cv/`: los PDF del CV generados con RenderCV.

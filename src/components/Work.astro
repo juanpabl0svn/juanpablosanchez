@@ -4,6 +4,7 @@ import ContactForm from './ContactForm';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import { services, links } from '@/data/content';
+import TechLogo from './TechLogo.astro';
 
 interface Props {
   lang: Lang;
@@ -45,7 +46,19 @@ const formLabels = {
 
       <div class="rounded-[2rem] border border-line bg-paper/70 p-7 md:p-10" data-reveal>
         <h3 class="serif-line text-3xl text-ink">{t('work.contact')}</h3>
+        <a
+          class="btn btn-solid mt-5"
+          href={`${links.whatsapp}?text=${encodeURIComponent(t('contact.whatsappText'))}`}
+          target="_blank"
+          rel="noopener"
+        >
+          <TechLogo tech={{ name: 'WhatsApp', icon: 'whatsapp' }} size={18} />
+          {t('contact.whatsapp')}
+        </a>
         <ul class="mt-5 space-y-2 text-ink-muted">
+          <li>
+            WhatsApp: <a class="link-ink text-ink tabular-nums" href={links.whatsapp} target="_blank" rel="noopener">{links.phone}</a>
+          </li>
           <li>
             {t('contact.email')}: <a class="link-ink text-ink" href={`mailto:${links.email}`}>{links.email}</a>
           </li>
