@@ -13,7 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const sealIcon = (issuer: string) => (issuer.includes('Coursera') ? 'coursera' : issuer.includes('CertiProf') ? 'credly' : undefined);
-const sealName = (issuer: string) => (issuer.startsWith('AWS') ? 'AWS' : issuer.startsWith('Gobierno') ? 'Gobierno Colombia' : issuer);
+const sealName = (issuer: string) => (issuer.startsWith('AWS') ? 'AWS' : issuer.startsWith('Función') ? 'Función Pública' : issuer);
 const degree =
   lang === 'es'
     ? { title: 'Ingeniero de Sistemas', place: 'Universidad de Medellín', date: 'Me gradué el 4 de septiembre de 2026.' }
@@ -50,9 +50,13 @@ const degree =
                 </span>
                 <p class="pr-10 text-xs font-semibold tracking-wide text-accent">{c.issuer}</p>
                 <p class="mt-2 font-semibold leading-snug text-ink">{c.name}</p>
-                {c.url ? (
-                  <a class="link-ink mt-auto pt-4 text-sm font-semibold text-ink" href={c.url} target="_blank" rel="noopener">
-                    {t('learn.verify')} ↗
+                <p class="mt-1 text-sm text-ink-muted tabular-nums">
+                  {c.date[lang]}
+                  {c.expired && <span class="ml-1">· {t('learn.expired')}</span>}
+                </p>
+                {c.url || c.file ? (
+                  <a class="link-ink mt-auto pt-4 text-sm font-semibold text-ink" href={c.file ?? c.url} target="_blank" rel="noopener">
+                    {c.file ? t('learn.viewCert') : t('learn.verify')} ↗
                   </a>
                 ) : (
                   <p class="mt-auto pt-4 text-sm text-ink-muted">{t('learn.noLink')}</p>

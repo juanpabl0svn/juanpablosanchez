@@ -363,26 +363,47 @@ export const teaching: { title: L; body: L }[] = [
 export interface Cert {
   name: string;
   issuer: string;
+  /** when it was issued, as the credential itself says */
+  date: L;
+  /** public credential page (Credly, Coursera) */
   url?: string;
+  /** certificate file served by the site, from public/certs (private data blurred) */
+  file?: string;
+  expired?: boolean;
 }
 
+// Dates checked against each credential: Credly, Coursera and the certificate PDFs.
 export const certs: Cert[] = [
-  { name: 'Designing Event-Driven Architectures', issuer: 'AWS Training & Certification' },
+  {
+    name: 'Designing Event-Driven Architectures',
+    issuer: 'AWS Training & Certification',
+    date: { es: 'sep 2025', en: 'Sep 2025' },
+    file: '/certs/aws-designing-event-driven-architectures.pdf',
+  },
   {
     name: 'Scrum Foundation Professional Certificate (SFPC)',
     issuer: 'CertiProf',
+    date: { es: 'sep 2023 – sep 2026', en: 'Sep 2023 – Sep 2026' },
     url: 'https://www.credly.com/badges/3c9eedad-0ea0-43dc-bee9-28ff929f7694/public_url',
+    expired: true,
   },
-  { name: 'MIPG — Modelo Integrado de Planeación y Gestión', issuer: 'Gobierno de Colombia' },
+  {
+    name: 'MIPG — Modelo Integrado de Planeación y Gestión',
+    issuer: 'Función Pública',
+    date: { es: 'jun 2023', en: 'Jun 2023' },
+    file: '/certs/mipg-funcion-publica.pdf',
+  },
   {
     name: 'AWS Educate — Introduction to Cloud 101',
     issuer: 'AWS',
+    date: { es: 'jul 2022', en: 'Jul 2022' },
     url: 'https://www.credly.com/badges/808abcec-dd1e-4150-9147-61785e2bf79e/public_url',
   },
   {
     name: 'Design Thinking for Innovation',
     issuer: 'University of Virginia · Coursera',
-    url: 'https://www.coursera.org/account/accomplishments/records/PCCPH2PAL74A',
+    date: { es: 'oct 2021', en: 'Oct 2021' },
+    url: 'https://www.coursera.org/account/accomplishments/verify/PCCPH2PAL74A',
   },
 ];
 

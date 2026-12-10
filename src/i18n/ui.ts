@@ -27,6 +27,7 @@ export const ui = {
     'hero.ctaTalk': 'Escríbeme',
     'hero.photoAlt': 'Juan Pablo Sánchez sonriendo, con camisa blanca',
     'hero.scroll': 'Baja: el hilo rojo te cuenta el resto',
+    'hero.contactLabel': 'Dónde encontrarme',
     'build.title': 'Construyo',
     'build.lead':
       'Me gusta construir software que no se caiga, que cueste lo justo y que el equipo pueda mantener.',
@@ -60,6 +61,8 @@ export const ui = {
     'learn.certs': 'Certificados y cursos',
     'learn.now': 'En lo que estoy ahora',
     'learn.verify': 'Ver credencial',
+    'learn.viewCert': 'Ver certificado',
+    'learn.expired': 'vencido',
     'learn.noLink': 'Sin enlace público',
     'life.title': 'Fuera del código',
     'life.lead':
@@ -126,6 +129,7 @@ export const ui = {
     'hero.ctaTalk': 'Write to me',
     'hero.photoAlt': 'Juan Pablo Sánchez smiling, wearing a white shirt',
     'hero.scroll': 'Scroll: the red thread tells the rest',
+    'hero.contactLabel': 'Where to find me',
     'build.title': 'I build',
     'build.lead':
       "I like building software that stays up, costs what it should, and that the team can maintain.",
@@ -159,6 +163,8 @@ export const ui = {
     'learn.certs': 'Certificates and courses',
     'learn.now': "What I'm working on now",
     'learn.verify': 'View credential',
+    'learn.viewCert': 'View certificate',
+    'learn.expired': 'expired',
     'learn.noLink': 'No public link',
     'life.title': 'Beyond code',
     'life.lead':
