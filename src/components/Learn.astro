@@ -13,7 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const sealIcon = (issuer: string) => (issuer.includes('Coursera') ? 'coursera' : issuer.includes('CertiProf') ? 'credly' : undefined);
-const sealName = (issuer: string) => (issuer.startsWith('AWS') ? 'AWS' : issuer.startsWith('Función') ? 'Función Pública' : issuer);
+const sealName = (issuer: string) => (issuer.startsWith('AWS') ? 'AWS' : issuer.startsWith('Función') ? 'Función Pública' : issuer.startsWith('Universidad de Medellín') ? 'UdeM' : issuer);
 const degree =
   lang === 'es'
     ? { title: 'Ingeniero de Sistemas', place: 'Universidad de Medellín', date: 'Me gradué el 4 de septiembre de 2026.' }
@@ -52,6 +52,7 @@ const degree =
                 <p class="mt-2 font-semibold leading-snug text-ink">{c.name}</p>
                 <p class="mt-1 text-sm text-ink-muted tabular-nums">
                   {c.date[lang]}
+                  {c.hours && <span class="ml-1">· {c.hours} h</span>}
                   {c.expired && <span class="ml-1">· {t('learn.expired')}</span>}
                 </p>
                 {c.url || c.file ? (

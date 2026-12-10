@@ -369,16 +369,32 @@ export interface Cert {
   url?: string;
   /** certificate file served by the site, from public/certs (private data blurred) */
   file?: string;
+  /** course length, as the certificate states it */
+  hours?: number;
   expired?: boolean;
 }
 
 // Dates checked against each credential: Credly, Coursera and the certificate PDFs.
 export const certs: Cert[] = [
   {
+    name: 'Protocolo Empresarial',
+    issuer: 'Universidad de Medellín',
+    date: { es: 'oct – nov 2025', en: 'Oct – Nov 2025' },
+    hours: 24,
+    file: '/certs/udem-protocolo-empresarial.pdf',
+  },
+  {
     name: 'Designing Event-Driven Architectures',
     issuer: 'AWS Training & Certification',
     date: { es: 'sep 2025', en: 'Sep 2025' },
     file: '/certs/aws-designing-event-driven-architectures.pdf',
+  },
+  {
+    name: 'Diplomatura en Herramientas Informáticas de Productividad Empresarial',
+    issuer: 'Universidad de Medellín',
+    date: { es: 'terminé en oct 2023', en: 'Completed Oct 2023' },
+    hours: 120,
+    file: '/certs/udem-diplomatura-herramientas-productividad.pdf',
   },
   {
     name: 'Scrum Foundation Professional Certificate (SFPC)',
@@ -392,6 +408,13 @@ export const certs: Cert[] = [
     issuer: 'Función Pública',
     date: { es: 'jun 2023', en: 'Jun 2023' },
     file: '/certs/mipg-funcion-publica.pdf',
+  },
+  {
+    name: 'Manejo Práctico de Datos en Excel',
+    issuer: 'Universidad de Medellín',
+    date: { es: 'ago – oct 2022', en: 'Aug – Oct 2022' },
+    hours: 40,
+    file: '/certs/udem-manejo-practico-datos-excel.pdf',
   },
   {
     name: 'AWS Educate — Introduction to Cloud 101',
